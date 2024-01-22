@@ -1,0 +1,17 @@
+C:\Users\Didar\RiderProjects\Didar.DidarDan\Didar.DidarDan\src\Application\bin\Debug\net8.0\Melad.CleanArchitecture.Application.deps.json
+C:\Users\Didar\RiderProjects\Didar.DidarDan\Didar.DidarDan\src\Application\bin\Debug\net8.0\Melad.CleanArchitecture.Application.dll
+C:\Users\Didar\RiderProjects\Didar.DidarDan\Didar.DidarDan\src\Application\bin\Debug\net8.0\Melad.CleanArchitecture.Application.pdb
+C:\Users\Didar\RiderProjects\Didar.DidarDan\Didar.DidarDan\src\Application\bin\Debug\net8.0\Melad.CleanArchitecture.Domain.dll
+C:\Users\Didar\RiderProjects\Didar.DidarDan\Didar.DidarDan\src\Application\bin\Debug\net8.0\Melad.CleanArchitecture.Infrastructure.dll
+C:\Users\Didar\RiderProjects\Didar.DidarDan\Didar.DidarDan\src\Application\bin\Debug\net8.0\Melad.CleanArchitecture.Infrastructure.pdb
+C:\Users\Didar\RiderProjects\Didar.DidarDan\Didar.DidarDan\src\Application\bin\Debug\net8.0\Melad.CleanArchitecture.Domain.pdb
+C:\Users\Didar\RiderProjects\Didar.DidarDan\Didar.DidarDan\src\Application\obj\Debug\net8.0\Application.csproj.AssemblyReference.cache
+C:\Users\Didar\RiderProjects\Didar.DidarDan\Didar.DidarDan\src\Application\obj\Debug\net8.0\Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Didar\RiderProjects\Didar.DidarDan\Didar.DidarDan\src\Application\obj\Debug\net8.0\Application.AssemblyInfoInputs.cache
+C:\Users\Didar\RiderProjects\Didar.DidarDan\Didar.DidarDan\src\Application\obj\Debug\net8.0\Application.AssemblyInfo.cs
+C:\Users\Didar\RiderProjects\Didar.DidarDan\Didar.DidarDan\src\Application\obj\Debug\net8.0\Application.csproj.CoreCompileInputs.cache
+C:\Users\Didar\RiderProjects\Didar.DidarDan\Didar.DidarDan\src\Application\obj\Debug\net8.0\Application.csproj.CopyComplete
+C:\Users\Didar\RiderProjects\Didar.DidarDan\Didar.DidarDan\src\Application\obj\Debug\net8.0\Melad.CleanArchitecture.Application.dll
+C:\Users\Didar\RiderProjects\Didar.DidarDan\Didar.DidarDan\src\Application\obj\Debug\net8.0\refint\Melad.CleanArchitecture.Application.dll
+C:\Users\Didar\RiderProjects\Didar.DidarDan\Didar.DidarDan\src\Application\obj\Debug\net8.0\Melad.CleanArchitecture.Application.pdb
+C:\Users\Didar\RiderProjects\Didar.DidarDan\Didar.DidarDan\src\Application\obj\Debug\net8.0\ref\Melad.CleanArchitecture.Application.dll

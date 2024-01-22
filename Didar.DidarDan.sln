@@ -1,0 +1,58 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application", "Didar.DidarDan\src\Application\Application.csproj", "{679C67F4-8AF3-4B1E-961A-732B4A9FFD23}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "Didar.DidarDan\src\Domain\Domain.csproj", "{136650E9-E20F-4800-8F9D-435E465EA6F9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infrastructure", "Didar.DidarDan\src\Infrastructure\Infrastructure.csproj", "{3F85AC08-A011-4CBD-9A14-1D90FF71E036}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApi", "Didar.DidarDan\src\WebApi\WebApi.csproj", "{78F999D6-C4A0-41FF-BF66-7E929714F166}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{664771AF-8686-477E-B5A0-B89060049603}"
+	ProjectSection(SolutionItems) = preProject
+		Didar.DidarDan\Directory.Build.props = Didar.DidarDan\Directory.Build.props
+		Didar.DidarDan\Directory.Packages.props = Didar.DidarDan\Directory.Packages.props
+		Didar.DidarDan\global.json = Didar.DidarDan\global.json
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{8C72B863-148A-4A88-A25C-3547127B291A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+		Stage|Any CPU = Stage|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{679C67F4-8AF3-4B1E-961A-732B4A9FFD23}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{679C67F4-8AF3-4B1E-961A-732B4A9FFD23}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{679C67F4-8AF3-4B1E-961A-732B4A9FFD23}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{679C67F4-8AF3-4B1E-961A-732B4A9FFD23}.Release|Any CPU.Build.0 = Release|Any CPU
+		{679C67F4-8AF3-4B1E-961A-732B4A9FFD23}.Stage|Any CPU.ActiveCfg = Stage|Any CPU
+		{679C67F4-8AF3-4B1E-961A-732B4A9FFD23}.Stage|Any CPU.Build.0 = Stage|Any CPU
+		{136650E9-E20F-4800-8F9D-435E465EA6F9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{136650E9-E20F-4800-8F9D-435E465EA6F9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{136650E9-E20F-4800-8F9D-435E465EA6F9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{136650E9-E20F-4800-8F9D-435E465EA6F9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{136650E9-E20F-4800-8F9D-435E465EA6F9}.Stage|Any CPU.ActiveCfg = Stage|Any CPU
+		{136650E9-E20F-4800-8F9D-435E465EA6F9}.Stage|Any CPU.Build.0 = Stage|Any CPU
+		{3F85AC08-A011-4CBD-9A14-1D90FF71E036}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3F85AC08-A011-4CBD-9A14-1D90FF71E036}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3F85AC08-A011-4CBD-9A14-1D90FF71E036}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3F85AC08-A011-4CBD-9A14-1D90FF71E036}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3F85AC08-A011-4CBD-9A14-1D90FF71E036}.Stage|Any CPU.ActiveCfg = Stage|Any CPU
+		{3F85AC08-A011-4CBD-9A14-1D90FF71E036}.Stage|Any CPU.Build.0 = Stage|Any CPU
+		{78F999D6-C4A0-41FF-BF66-7E929714F166}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{78F999D6-C4A0-41FF-BF66-7E929714F166}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{78F999D6-C4A0-41FF-BF66-7E929714F166}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{78F999D6-C4A0-41FF-BF66-7E929714F166}.Release|Any CPU.Build.0 = Release|Any CPU
+		{78F999D6-C4A0-41FF-BF66-7E929714F166}.Stage|Any CPU.ActiveCfg = Stage|Any CPU
+		{78F999D6-C4A0-41FF-BF66-7E929714F166}.Stage|Any CPU.Build.0 = Stage|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{679C67F4-8AF3-4B1E-961A-732B4A9FFD23} = {8C72B863-148A-4A88-A25C-3547127B291A}
+		{136650E9-E20F-4800-8F9D-435E465EA6F9} = {8C72B863-148A-4A88-A25C-3547127B291A}
+		{3F85AC08-A011-4CBD-9A14-1D90FF71E036} = {8C72B863-148A-4A88-A25C-3547127B291A}
+		{78F999D6-C4A0-41FF-BF66-7E929714F166} = {8C72B863-148A-4A88-A25C-3547127B291A}
+	EndGlobalSection
+EndGlobal

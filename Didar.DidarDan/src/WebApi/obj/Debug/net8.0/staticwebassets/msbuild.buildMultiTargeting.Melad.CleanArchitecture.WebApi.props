@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\Melad.CleanArchitecture.WebApi.props" />
+</Project>

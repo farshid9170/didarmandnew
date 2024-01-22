@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Melad.CleanArchitecture.WebApi</name>
+    </assembly>
+    <members>
+        <member name="T:Melad.CleanArchitecture.WebApi.Controllers.v1.HomeController">
+            <summary>
+            </summary>
+        </member>
+        <member name="M:Melad.CleanArchitecture.WebApi.Controllers.v1.HomeController.#ctor(MediatR.IMediator)">
+            <summary>
+            
+            </summary>
+            <param name="mediator"></param>
+        </member>
+    </members>
+</doc>

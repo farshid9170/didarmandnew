@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+    <PropertyGroup>
+        <RootNamespace>Melad.CleanArchitecture.WebApi</RootNamespace>
+        <AssemblyName>Melad.CleanArchitecture.WebApi</AssemblyName>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference  Include="OpenTelemetry.Exporter.OpenTelemetryProtocol"  />
+        <PackageReference  Include="OpenTelemetry.Exporter.Prometheus.AspNetCore"  />
+        <PackageReference  Include="OpenTelemetry.Extensions.Hosting" />
+        <PackageReference  Include="OpenTelemetry.Instrumentation.AspNetCore" />
+        <PackageReference  Include="OpenTelemetry.Instrumentation.Http" />
+        <PackageReference  Include="OpenTelemetry.Instrumentation.Runtime"  />
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\Application\Application.csproj"/>
+    </ItemGroup>
+    <PropertyGroup>
+        <DocumentationFile>bin\Debug\Melad.CleanArchitecture.WebApi.xml</DocumentationFile>
+    </PropertyGroup>
+
+</Project>
