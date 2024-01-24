@@ -2,6 +2,7 @@
 using Mapster;
 using Melad.CleanArchitecture.Application.Features.Videos.Commands;
 using Melad.CleanArchitecture.Application.Features.Videos.DTO;
+using Melad.CleanArchitecture.Application.Features.Videos.Queries;
 using Microsoft.AspNetCore.Authorization;
 
 namespace Melad.CleanArchitecture.WebApi.Controllers.v1;
@@ -27,16 +28,16 @@ public class VideoController : BaseController
     [HttpPost]
     public async Task<IActionResult> Add(AddVideoDto dto)
     {
-        return Ok(await _mediator.Send(new AddVideoCommand(dto.URL, dto.Rate,dto.Thumbnail)));
+        return Ok(await _mediator.Send(new AddVideoCommand(dto.URL, dto.Rate, dto.Thumbnail)));
     }
 
 
     [HttpPost]
     public async Task<IActionResult> Update(UpdateVideoDto dto)
     {
-        return Ok(await _mediator.Send(new UpdateVideoCommand(dto.Id, dto.URL, dto.Rate,dto.Thumbnail)));
+        return Ok(await _mediator.Send(new UpdateVideoCommand(dto.Id, dto.URL, dto.Rate, dto.Thumbnail)));
     }
-    
+
     [HttpDelete]
     public async Task<IActionResult> Delete(int id)
     {
@@ -45,15 +46,16 @@ public class VideoController : BaseController
     }
 
 
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="SeeVideoDTO"></param>
-    /// <returns></returns>
     [HttpPost]
-    public async Task<IActionResult> See(SeeVideoDTO dto)
+    public async Task<IActionResult> See(SeeVideoDto dto)
     {
         await _mediator.Send(new SeeVideoCommand(dto.VideoId, dto.accUserBizDomainId));
         return Ok();
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> GetVideos(GetVideoRequestDto dto)
+    {
+        return Ok(await _mediator.Send(new VideoQuery(dto.UserId)));
     }
 }

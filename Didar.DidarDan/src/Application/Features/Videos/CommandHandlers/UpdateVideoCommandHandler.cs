@@ -9,7 +9,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Melad.CleanArchitecture.Application.Features.Videos.CommandHandlers;
 
-public class UpdateVideoCommandHandler: IRequestHandler<UpdateVideoCommand, GetVideoDTO>
+public class UpdateVideoCommandHandler: IRequestHandler<UpdateVideoCommand, VideoDto>
 {
     private readonly IConfiguration _configuration;
     private readonly string _connectionString;
@@ -21,7 +21,7 @@ public class UpdateVideoCommandHandler: IRequestHandler<UpdateVideoCommand, GetV
         _configuration = configuration;
         _connectionString = _configuration.GetConnectionString("Didar");
     }
-    public async Task<GetVideoDTO> Handle(UpdateVideoCommand request, CancellationToken cancellationToken)
+    public async Task<VideoDto> Handle(UpdateVideoCommand request, CancellationToken cancellationToken)
     {
         const string sql =
             "UPDATE [DidarDan].[Videos] SET [URL] = @URL , [Rate] = @Rate , [Thumbnail] = @Thumbnail where [Id] = @Id";
@@ -29,7 +29,7 @@ public class UpdateVideoCommandHandler: IRequestHandler<UpdateVideoCommand, GetV
         var rowsAffected = await connection.ExecuteAsync(sql, request);
         if (rowsAffected < 1)
             throw new AppException("Can`t Insert");
-        return (await connection.QueryAsync<GetVideoDTO>("Select * from [DidarDan].[Videos] where [Id]=@Id  Order By Id DESC" , request))
+        return (await connection.QueryAsync<VideoDto>("Select * from [DidarDan].[Videos] where [Id]=@Id  Order By Id DESC" , request))
             .First();
     }
 }
