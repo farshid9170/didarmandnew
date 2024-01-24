@@ -27,14 +27,14 @@ public class VideoController : BaseController
     [HttpPost]
     public async Task<IActionResult> Add(AddVideoDto dto)
     {
-        return Ok(await _mediator.Send(new AddVideoCommand(dto.URL, dto.Rate)));
+        return Ok(await _mediator.Send(new AddVideoCommand(dto.URL, dto.Rate,dto.Thumbnail)));
     }
 
 
     [HttpPost]
     public async Task<IActionResult> Update(UpdateVideoDto dto)
     {
-        return Ok(await _mediator.Send(new UpdateVideoCommand(dto.Id, dto.URL, dto.Rate)));
+        return Ok(await _mediator.Send(new UpdateVideoCommand(dto.Id, dto.URL, dto.Rate,dto.Thumbnail)));
     }
     
     [HttpDelete]

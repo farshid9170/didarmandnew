@@ -24,7 +24,7 @@ public class UpdateVideoCommandHandler: IRequestHandler<UpdateVideoCommand, GetV
     public async Task<GetVideoDTO> Handle(UpdateVideoCommand request, CancellationToken cancellationToken)
     {
         const string sql =
-            "UPDATE [DidarDan].[Videos] SET [URL] = @URL , [Rate] = @Rate where [Id] = @Id";
+            "UPDATE [DidarDan].[Videos] SET [URL] = @URL , [Rate] = @Rate , [Thumbnail] = @Thumbnail where [Id] = @Id";
         using var connection = CreateConnection();
         var rowsAffected = await connection.ExecuteAsync(sql, request);
         if (rowsAffected < 1)

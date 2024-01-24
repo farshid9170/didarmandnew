@@ -24,7 +24,7 @@ public class AddVideoCommandHandler : IRequestHandler<AddVideoCommand, GetVideoD
 
     public async Task<GetVideoDTO> Handle(AddVideoCommand request, CancellationToken cancellationToken)
     {
-        const string sql = "INSERT INTO [DidarDan].[Videos] (URL, Rate) VALUES (@URL, @Rate)";
+        const string sql = "INSERT INTO [DidarDan].[Videos] (URL, Ratem,Thumbnail) VALUES (@URL, @Rate,@Thumbnail)";
         using var connection = CreateConnection();
         var rowsAffected = await connection.ExecuteAsync(sql, request);
         if (rowsAffected < 1)
