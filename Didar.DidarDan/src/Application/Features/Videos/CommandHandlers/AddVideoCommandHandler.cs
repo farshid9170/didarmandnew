@@ -1,12 +1,9 @@
 using System.Data;
 using Dapper;
 using Didar.Common.WebFramework;
-using Mapster;
 using MediatR;
 using Melad.CleanArchitecture.Application.Features.Videos.Commands;
 using Melad.CleanArchitecture.Application.Features.Videos.DTO;
-using Melad.CleanArchitecture.Application.Features.Videos.Repositories;
-using Melad.CleanArchitecture.Infrastructure.Models;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 
@@ -31,7 +28,7 @@ public class AddVideoCommandHandler : IRequestHandler<AddVideoCommand, GetVideoD
         using var connection = CreateConnection();
         var rowsAffected = await connection.ExecuteAsync(sql, request);
         if (rowsAffected < 1)
-            throw new AppException("Can Not Insert To DataBase");
+            throw new AppException("Can`t Insert");
         return (await connection.QueryAsync<GetVideoDTO>("Select Top (1) * from [DidarDan].[Videos] Order By Id DESC"))
             .First();
     }

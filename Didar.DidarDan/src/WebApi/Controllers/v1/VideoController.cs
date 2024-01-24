@@ -1,0 +1,59 @@
+﻿using Didar.Common.WebFramework;
+using Mapster;
+using Melad.CleanArchitecture.Application.Features.Videos.Commands;
+using Melad.CleanArchitecture.Application.Features.Videos.DTO;
+using Microsoft.AspNetCore.Authorization;
+
+namespace Melad.CleanArchitecture.WebApi.Controllers.v1;
+
+/// <summary>
+/// </summary>
+[ApiVersion("1"), AllowAnonymous]
+public class VideoController : BaseController
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="mediator"></param>
+    public VideoController(IMediator mediator) : base(mediator)
+    {
+    }
+
+    /// <summary>
+    /// اضافه کردن ویدئو جدید
+    /// </summary>
+    /// <param name="dto"></param>
+    /// <returns></returns>
+    [HttpPost]
+    public async Task<IActionResult> Add(AddVideoDto dto)
+    {
+        return Ok(await _mediator.Send(new AddVideoCommand(dto.URL, dto.Rate)));
+    }
+
+
+    [HttpPost]
+    public async Task<IActionResult> Update(UpdateVideoDto dto)
+    {
+        return Ok(await _mediator.Send(new UpdateVideoCommand(dto.Id, dto.URL, dto.Rate)));
+    }
+    
+    [HttpDelete]
+    public async Task<IActionResult> Delete(int id)
+    {
+        await _mediator.Send(new DeleteVideoCommand(id));
+        return Ok();
+    }
+
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="SeeVideoDTO"></param>
+    /// <returns></returns>
+    [HttpPost]
+    public async Task<IActionResult> See(SeeVideoDTO dto)
+    {
+        await _mediator.Send(new SeeVideoCommand(dto.VideoId, dto.accUserBizDomainId));
+        return Ok();
+    }
+}
