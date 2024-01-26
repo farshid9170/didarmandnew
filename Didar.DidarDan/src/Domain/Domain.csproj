@@ -5,6 +5,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Didar.Common"/>
+        <PackageReference Include="Melad.Common"/>
     </ItemGroup>
 </Project>

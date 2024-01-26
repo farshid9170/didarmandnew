@@ -8,7 +8,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Melad.CleanArchitecture.Application.Features.Videos.QueryHandlers;
 
-public class GetVideoQueryHandler : IRequestHandler<VideoQuery, IEnumerable<GetAllVideoWithShowDto>>
+public class GetVideoQueryHandler : IRequestHandler<VideoQuery, IReadOnlyList<GetAllVideoWithShowDto>>
 {
     private readonly IConfiguration _configuration;
     private readonly string _connectionString;
@@ -22,7 +22,7 @@ public class GetVideoQueryHandler : IRequestHandler<VideoQuery, IEnumerable<GetA
         _connectionString = _configuration.GetConnectionString("Didar");
     }
 
-    public async Task<IEnumerable<GetAllVideoWithShowDto>> Handle(VideoQuery request,
+    public async Task<IReadOnlyList<GetAllVideoWithShowDto>> Handle(VideoQuery request,
         CancellationToken cancellationToken)
     {
         const string sql =
@@ -30,6 +30,6 @@ public class GetVideoQueryHandler : IRequestHandler<VideoQuery, IEnumerable<GetA
         using var connection = CreateConnection();
         var result = await connection.QueryAsync<VideoResponseDbDto>(sql, request);
         return result.Select(q => new GetAllVideoWithShowDto(q.Id,
-            q.URL, q.Rate, q.Thumbnail, q.accUserBizDomainId is object));
+            q.URL, q.Rate, q.Thumbnail, q.accUserBizDomainId is object)).ToList();
     }
 }

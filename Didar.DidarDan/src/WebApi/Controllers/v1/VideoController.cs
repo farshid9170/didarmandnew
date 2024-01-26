@@ -1,8 +1,7 @@
-﻿using Didar.Common.WebFramework;
-using Mapster;
-using Melad.CleanArchitecture.Application.Features.Videos.Commands;
+﻿using Melad.CleanArchitecture.Application.Features.Videos.Commands;
 using Melad.CleanArchitecture.Application.Features.Videos.DTO;
 using Melad.CleanArchitecture.Application.Features.Videos.Queries;
+using Melad.Common.WebFramework;
 using Microsoft.AspNetCore.Authorization;
 
 namespace Melad.CleanArchitecture.WebApi.Controllers.v1;
@@ -10,13 +9,13 @@ namespace Melad.CleanArchitecture.WebApi.Controllers.v1;
 /// <summary>
 /// </summary>
 [ApiVersion("1"), AllowAnonymous]
-public class VideoController : BaseController
+public class DidarDanController : BaseController
 {
     /// <summary>
     /// 
     /// </summary>
     /// <param name="mediator"></param>
-    public VideoController(IMediator mediator) : base(mediator)
+    public DidarDanController(IMediator mediator) : base(mediator)
     {
     }
 
@@ -57,5 +56,17 @@ public class VideoController : BaseController
     public async Task<IActionResult> GetVideos(GetVideoRequestDto dto)
     {
         return Ok(await _mediator.Send(new VideoQuery(dto.UserId)));
+    }
+    
+    [HttpPost]
+    public async Task<IActionResult> GetUserDetail(GetUserDetailRequestDto dto)
+    {
+        return Ok(await _mediator.Send(new UserDetailQuery(dto.UserId,dto.TenantId)));
+    }
+    
+    [HttpPost]
+    public async Task<IActionResult> GetUserRateByTenant(GetUserrateByTenantRequestDto dto)
+    {
+        return Ok(await _mediator.Send(new UserRateByTenantQuery(dto.TenantId)));
     }
 }
