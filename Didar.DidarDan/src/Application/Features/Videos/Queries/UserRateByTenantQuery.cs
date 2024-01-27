@@ -1,6 +1,6 @@
-﻿using MediatR;
-using Melad.CleanArchitecture.Application.Features.Videos.DTO;
+﻿using Application.Features.Videos.DTO;
+using MediatR;
 
-namespace Melad.CleanArchitecture.Application.Features.Videos.Queries;
+namespace Application.Features.Videos.Queries;
 
 public record UserRateByTenantQuery(Guid TenantId): IRequest<IReadOnlyList<GetUserRateByTenantDto>>;

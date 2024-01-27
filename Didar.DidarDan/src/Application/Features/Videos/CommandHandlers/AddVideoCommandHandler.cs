@@ -1,13 +1,12 @@
-using System.Data;
+using Application.Features.Videos.Commands;
+using Application.Features.Videos.DTO;
 using Dapper;
+using Didar.Common.WebFramework;
 using MediatR;
-using Melad.CleanArchitecture.Application.Features.Videos.Commands;
-using Melad.CleanArchitecture.Application.Features.Videos.DTO;
-using Melad.Common.WebFramework;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 
-namespace Melad.CleanArchitecture.Application.Features.Videos.CommandHandlers;
+namespace Application.Features.Videos.CommandHandlers;
 
 public class AddVideoCommandHandler : IRequestHandler<AddVideoCommand, VideoDto>
 {

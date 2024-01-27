@@ -1,8 +1,4 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-    <PropertyGroup>
-        <RootNamespace>Melad.CleanArchitecture.Infrastructure</RootNamespace>
-        <AssemblyName>Melad.CleanArchitecture.Infrastructure</AssemblyName>
-    </PropertyGroup>
 <ItemGroup>
     <PackageReference Include="Dapper"/>
     <PackageReference Include="Microsoft.Data.SqlClient"  />

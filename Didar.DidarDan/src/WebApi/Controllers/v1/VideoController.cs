@@ -1,10 +1,10 @@
-﻿using Melad.CleanArchitecture.Application.Features.Videos.Commands;
-using Melad.CleanArchitecture.Application.Features.Videos.DTO;
-using Melad.CleanArchitecture.Application.Features.Videos.Queries;
-using Melad.Common.WebFramework;
+﻿using Application.Features.Videos.Commands;
+using Application.Features.Videos.DTO;
+using Application.Features.Videos.Queries;
+using Didar.Common.WebFramework;
 using Microsoft.AspNetCore.Authorization;
 
-namespace Melad.CleanArchitecture.WebApi.Controllers.v1;
+namespace WebApi.Controllers.v1;
 
 /// <summary>
 /// </summary>

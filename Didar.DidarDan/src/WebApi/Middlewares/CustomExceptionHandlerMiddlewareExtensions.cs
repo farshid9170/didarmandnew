@@ -1,10 +1,10 @@
 using System.Net;
-using Melad.Common.WebFramework;
+using Didar.Common.WebFramework;
 using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
 
-namespace Melad.CleanArchitecture.WebApi.Middlewares;
+namespace WebApi.Middlewares;
 
 public static class CustomExceptionHandlerMiddlewareExtensions
 {

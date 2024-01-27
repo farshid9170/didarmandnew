@@ -1,11 +1,11 @@
+using Application.Features.Videos.DTO;
+using Application.Features.Videos.Queries;
 using Dapper;
 using MediatR;
-using Melad.CleanArchitecture.Application.Features.Videos.DTO;
-using Melad.CleanArchitecture.Application.Features.Videos.Queries;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 
-namespace Melad.CleanArchitecture.Application.Features.Videos.QueryHandlers;
+namespace Application.Features.Videos.QueryHandlers;
 
 public class GetUserRatesByTenantQueryHandler : IRequestHandler<UserRateByTenantQuery, IReadOnlyList<GetUserRateByTenantDto>>
 {

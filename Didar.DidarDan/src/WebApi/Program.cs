@@ -1,21 +1,21 @@
 using System.IO.Compression;
-using Melad.CleanArchitecture.Application.Features.Videos.Commands;
-using Melad.CleanArchitecture.WebApi.Middlewares;
-using Melad.Common.WebFramework.Serilog;
-using Melad.Common.WebFramework.Swagger;
+using System.Reflection;
+using Application.Features.Videos.Commands;
+using Didar.Common.WebFramework;
+using Didar.Common.WebFramework.Mapper.Mapster;
+using Didar.Common.WebFramework.Mediatr;
+using Didar.Common.WebFramework.Serilog;
+using Didar.Common.WebFramework.Swagger;
 using Microsoft.AspNetCore.ResponseCompression;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
-using Melad.Common.WebFramework;
-using Melad.Common.WebFramework.Mediatr;
-using Melad.Common.WebFramework.MiniProfiler;
 
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Host.AddSerilog("http://127.0.0.1","","");
+builder.Host.AddSerilog();
 var services = builder.Services;
 services.AddMiniProfiler();
-// services.AddMapster(Assembly.GetExecutingAssembly());
+services.AddMapster(Assembly.GetExecutingAssembly());
 services.AddOpenTelemetry()
     .ConfigureResource(resource => resource.AddService("Dev"))
     .WithMetrics(metrics =>
