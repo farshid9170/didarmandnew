@@ -21,7 +21,10 @@ public class GetUserRatesByTenantQueryHandler : IRequestHandler<UserRateByTenant
 	{
 		const string sql =
 			"SELECT  CONCAT(PRMUser.FirstName, PRMUser.LastName) AS FullName, COALESCE(SUM(videos.Rate), 0) AS TotalRate, PRMUser.PictureFileName AS PictureFileName FROM [DidarDan].[Videos] videos RIGHT JOIN [DidarDan].[accUserBizDomainVideo] accDomainVideo ON videos.Id = accDomainVideo.VideoId RIGHT JOIN accUserBizDomain ON accDomainVideo.accUserBizDomainId = accUserBizDomain.Id RIGHT JOIN PRMUser ON accUserBizDomain.UserId = PRMUser.CommonUserId WHERE accUserBizDomain.BizDomainId = @TenantId GROUP BY CONCAT(PRMUser.FirstName, PRMUser.LastName), PRMUser.PictureFileName ORDER BY TotalRate DESC;";
-		  var result = (await _connection.QueryAsync<GetUserDbDto>(sql, request)).Select(q=>new GetUserRateByTenantDto(q.FullName,q.TotalRate,q.PictureFileName)).ToList();
+
+		var zz = (await _connection.QueryAsync<UserDbDto>(sql, request));
+		var result = (await _connection.QueryAsync<UserDbDto>(sql, request))
+			  .Select(q=>new GetUserRateByTenantDto(q.FullName,q.TotalRate,q.PictureFileName)).ToList();
 		await _connection.CloseAsync();
 		return result;
 	}

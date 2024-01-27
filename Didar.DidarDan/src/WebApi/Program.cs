@@ -9,7 +9,7 @@ using Didar.Common.WebFramework.Swagger;
 using Microsoft.AspNetCore.ResponseCompression;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
-
+using WebApi.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Host.AddSerilog();
@@ -39,17 +39,10 @@ services.AddCustomApiVersioning()
     .AddSwagger("/api/v1/user/Token")
     .AddControllers();
 var app = builder.Build();
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwaggerAndUI();
-}
-else
-{
-    app.UseResponseCompression();
-}
-
+app.UseSwaggerAndUI();
+app.UseResponseCompression();
 app.UseMiniProfiler();
 app.UseHttpsRedirection();
-// app.UseCustomExceptionHandler();
+app.UseCustomExceptionHandler();
 app.MapControllers();
 app.Run();

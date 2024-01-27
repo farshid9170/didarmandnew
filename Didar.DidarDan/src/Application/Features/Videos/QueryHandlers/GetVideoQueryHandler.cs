@@ -26,10 +26,10 @@ public class GetVideoQueryHandler : IRequestHandler<VideoQuery, IReadOnlyList<Ge
         CancellationToken cancellationToken)
     {
         const string sql =
-            "select videos.Id ,videos.URL,videos.Rate,videos.Thumbnail,accDomainVideo.accUserBizDomainId  from [DidarDan].[Videos] videos left join [DidarDan].[accUserBizDomainVideo] accDomainVideo on videos.Id = accDomainVideo.VideoId left join accUserBizDomain on accDomainVideo.accUserBizDomainId=accUserBizDomain.Id left join PRMUser on accUserBizDomain.UserId = PRMUser.CommonUserId where accUserBizDomain.UserId=@UserId or accUserBizDomain.UserId is null";
+            "select videos.Id ,videos.URL,videos.Rate,videos.Thumbnail,accDomainVideo.accUserBizDomainId, PRMUser.CommonUserId UserId  from [DidarDan].[Videos] videos left join [DidarDan].[accUserBizDomainVideo] accDomainVideo on videos.Id = accDomainVideo.VideoId left join accUserBizDomain on accDomainVideo.accUserBizDomainId=accUserBizDomain.Id left join PRMUser on accUserBizDomain.UserId = PRMUser.CommonUserId";
         using var connection = CreateConnection();
         var result = await connection.QueryAsync<VideoResponseDbDto>(sql, request);
         return result.Select(q => new GetAllVideoWithShowDto(q.Id,
-            q.URL, q.Rate, q.Thumbnail, q.accUserBizDomainId is object)).ToList();
+            q.URL, q.Rate, q.Thumbnail, q.accUserBizDomainId is object && q.UserId == request.UserId)).ToList();
     }
 }

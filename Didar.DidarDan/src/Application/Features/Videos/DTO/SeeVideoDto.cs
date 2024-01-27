@@ -1,3 +1,3 @@
 namespace Application.Features.Videos.DTO;
 
-public record SeeVideoDto(int VideoId,Guid accUserBizDomainId);
+public record SeeVideoDto(int VideoId,Guid TenantId,Guid UserId);

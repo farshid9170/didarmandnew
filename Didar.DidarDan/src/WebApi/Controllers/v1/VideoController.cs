@@ -46,9 +46,9 @@ public class DidarDanController : BaseController
 
 
     [HttpPost]
-    public async Task<IActionResult> See(SeeVideoDto dto)
+    public async Task<IActionResult> SeeVideo(SeeVideoDto dto)
     {
-        await _mediator.Send(new SeeVideoCommand(dto.VideoId, dto.accUserBizDomainId));
+        await _mediator.Send(new SeeVideoCommand(dto.VideoId, dto.TenantId,dto.UserId));
         return Ok();
     }
 
@@ -65,7 +65,7 @@ public class DidarDanController : BaseController
     }
     
     [HttpPost]
-    public async Task<IActionResult> GetUserRateByTenant(GetUserrateByTenantRequestDto dto)
+    public async Task<IActionResult> GetUserRateByTenant(GetUserRateByTenantRequestDto dto)
     {
         return Ok(await _mediator.Send(new UserRateByTenantQuery(dto.TenantId)));
     }

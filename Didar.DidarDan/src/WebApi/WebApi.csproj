@@ -11,7 +11,7 @@
         <ProjectReference Include="..\Application\Application.csproj"/>
     </ItemGroup>
     <PropertyGroup>
-        <DocumentationFile>bin\Debug\Melad.CleanArchitecture.WebApi.xml</DocumentationFile>
+        <DocumentationFile>bin\Debug\WebApi.xml</DocumentationFile>
     </PropertyGroup>
 
 </Project>

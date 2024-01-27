@@ -45,14 +45,14 @@ public class GetUserDetailQueryHandler : IRequestHandler<UserDetailQuery, GetUse
 			getUserNotFoundGlobalRateSql);
 
 		await using var multi = await _connection.QueryMultipleAsync(sql, request);
-		var getUserDetailAndRate = (await multi.ReadFirstOrDefaultAsync<GetUserDbDto>());
+		var getUserDetailAndRate = (await multi.ReadFirstOrDefaultAsync<UserDbDto>());
 		var getUserTenantRate = (await multi.ReadFirstOrDefaultAsync<GetUserRateDbDto>());
 		var getUserGlobalRate = (await multi.ReadFirstOrDefaultAsync<GetUserRateDbDto>());
 
 		if (getUserDetailAndRate is null)
 		{
 			await using var multiNotFound = await _connection.QueryMultipleAsync(sqlNotFound, request);
-			getUserDetailAndRate ??= await multiNotFound.ReadFirstAsync<GetUserDbDto>();
+			getUserDetailAndRate ??= await multiNotFound.ReadFirstAsync<UserDbDto>();
 			getUserTenantRate ??= await multiNotFound.ReadFirstOrDefaultAsync<GetUserRateDbDto>();
 			getUserGlobalRate ??= await multiNotFound.ReadFirstOrDefaultAsync<GetUserRateDbDto>();
 		}
