@@ -18,7 +18,7 @@ public class DeleteVideoCommandHandler : IRequestHandler<DeleteVideoCommand>
     public async Task Handle(DeleteVideoCommand request, CancellationToken cancellationToken)
     {
         const string sql =
-            "DELETE FROM [DidarDan].[Videos] WHERE [Id] = @Id";
+            "DELETE FROM [DidarMand].[Videos] WHERE [Id] = @Id";
         var rowsAffected = await _connection.ExecuteAsync(sql, request);
         await _connection.CloseAsync();
         if (rowsAffected < 1)

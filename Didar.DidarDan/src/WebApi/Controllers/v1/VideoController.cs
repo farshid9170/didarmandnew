@@ -9,13 +9,13 @@ namespace WebApi.Controllers.v1;
 /// <summary>
 /// </summary>
 [ApiVersion("1"), AllowAnonymous]
-public class DidarDanController : BaseController
+public class DidarMandController : BaseController
 {
     /// <summary>
     /// 
     /// </summary>
     /// <param name="mediator"></param>
-    public DidarDanController(IMediator mediator) : base(mediator)
+    public DidarMandController(IMediator mediator) : base(mediator)
     {
     }
 
@@ -27,14 +27,15 @@ public class DidarDanController : BaseController
     [HttpPost]
     public async Task<IActionResult> Add(AddVideoDto dto)
     {
-        return Ok(await _mediator.Send(new AddVideoCommand(dto.URL, dto.Rate, dto.Thumbnail)));
+        return Ok(await _mediator.Send(
+            new AddVideoCommand(dto.URL, dto.Rate, dto.Thumbnail, dto.Title, dto.Description)));
     }
-
 
     [HttpPost]
     public async Task<IActionResult> Update(UpdateVideoDto dto)
     {
-        return Ok(await _mediator.Send(new UpdateVideoCommand(dto.Id, dto.URL, dto.Rate, dto.Thumbnail)));
+        return Ok(await _mediator.Send(new UpdateVideoCommand(dto.Id, dto.URL, dto.Rate, dto.Thumbnail, dto.Title,
+            dto.Description)));
     }
 
     [HttpDelete]
@@ -44,11 +45,10 @@ public class DidarDanController : BaseController
         return Ok();
     }
 
-
     [HttpPost]
     public async Task<IActionResult> SeeVideo(SeeVideoDto dto)
     {
-        await _mediator.Send(new SeeVideoCommand(dto.VideoId, dto.TenantId,dto.UserId));
+        await _mediator.Send(new SeeVideoCommand(dto.VideoId, dto.TenantId, dto.UserId));
         return Ok();
     }
 
@@ -57,16 +57,22 @@ public class DidarDanController : BaseController
     {
         return Ok(await _mediator.Send(new VideoQuery(dto.UserId)));
     }
-    
+
     [HttpPost]
     public async Task<IActionResult> GetUserDetail(GetUserDetailRequestDto dto)
     {
-        return Ok(await _mediator.Send(new UserDetailQuery(dto.UserId,dto.TenantId)));
+        return Ok(await _mediator.Send(new UserDetailQuery(dto.UserId, dto.TenantId)));
     }
-    
+
     [HttpPost]
     public async Task<IActionResult> GetUserRateByTenant(GetUserRateByTenantRequestDto dto)
     {
         return Ok(await _mediator.Send(new UserRateByTenantQuery(dto.TenantId)));
+    }
+    
+    [HttpPost]
+    public async Task<IActionResult> GetUserHelpSlider(GetVideoRequestDto dto)
+    {
+        return Ok(await _mediator.Send(new UserHelpSliderQuery(dto.UserId)));
     }
 }

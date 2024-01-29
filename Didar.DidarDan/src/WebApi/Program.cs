@@ -9,6 +9,9 @@ using Didar.Common.WebFramework.Swagger;
 using Microsoft.AspNetCore.ResponseCompression;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
+using Serilog;
+using Serilog.Events;
+using Serilog.Sinks.Elasticsearch;
 using WebApi.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -42,6 +45,7 @@ var app = builder.Build();
 app.UseSwaggerAndUI();
 app.UseResponseCompression();
 app.UseMiniProfiler();
+app.UseSerilogRequestLogging();
 app.UseHttpsRedirection();
 app.UseCustomExceptionHandler();
 app.MapControllers();

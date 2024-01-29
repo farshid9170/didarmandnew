@@ -19,13 +19,13 @@ public class UpdateVideoCommandHandler: IRequestHandler<UpdateVideoCommand, Vide
     public async Task<VideoDto> Handle(UpdateVideoCommand request, CancellationToken cancellationToken)
     {
         const string sql =
-            "UPDATE [DidarDan].[Videos] SET [URL] = @URL , [Rate] = @Rate , [Thumbnail] = @Thumbnail where [Id] = @Id";
+            "UPDATE [DidarMand].[Videos] SET [URL] = @URL , [Rate] = @Rate , [Thumbnail] = @Thumbnail ,[Title] = @Title ,[Description] = @Description  where [Id] = @Id";
         var rowsAffected = await _connection.ExecuteAsync(sql, request);
         if (rowsAffected < 1)
             throw new AppException("Can`t Insert");
         var result =
             await _connection.QueryFirstAsync<VideoDto>(
-                "Select * from [DidarDan].[Videos] where [Id]=@Id  Order By Id DESC", request);
+                "Select * from [DidarMand].[Videos] where [Id]=@Id  Order By Id DESC", request);
         await _connection.CloseAsync();
         return result;
     }

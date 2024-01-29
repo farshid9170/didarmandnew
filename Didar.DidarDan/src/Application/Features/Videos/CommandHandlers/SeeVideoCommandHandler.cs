@@ -19,13 +19,23 @@ public class SeeVideoCommandHandler : IRequestHandler<SeeVideoCommand>
 
     public async Task Handle(SeeVideoCommand request, CancellationToken cancellationToken)
     {
+        const string getIdAccUserBizDomainSql =
+            "select Id from accUserBizDomain where UserId=@UserId";
         const string accUserBizDomainsql =
             "select Id from accUserBizDomain where BizDomainId=@TenantId and UserId=@UserId";
         const string sql =
-            "INSERT INTO [DidarDan].[accUserBizDomainVideo] (VideoId, accUserBizDomainId) VALUES (@VideoId, @accUserBizDomainId)";
+            "INSERT INTO [DidarMand].[accUserBizDomainVideo] (VideoId, accUserBizDomainId) VALUES (@VideoId, @accUserBizDomainId)";
         var accUserBizDomainId = await _connection.QueryFirstAsync<AccUserBizDomainDbDto>(accUserBizDomainsql, request);
+        const string checkUserSeenVideo =
+            "select * from [DidarMand].[accUserBizDomainVideo] where VideoId=@VideoId and accUserBizDomainId IN ( @accUserBizDomainIds )";
+        var getIdAccUserBizDomain = await _connection.QueryAsync<Guid>(getIdAccUserBizDomainSql,
+            request);
+        var rowsSeenVideo = await _connection.QueryFirstOrDefaultAsync(checkUserSeenVideo,
+            new SeeVideoParamInTenantDbDto(request.VideoId, string.Join(',', getIdAccUserBizDomain)));
+        if (rowsSeenVideo != null)
+            return;
         var rowsAffected = await _connection.ExecuteAsync(sql,
-            new SeeVideoParamDbDto(request.VideoId,accUserBizDomainId.Id));
+            new SeeVideoParamDbDto(request.VideoId, accUserBizDomainId.Id));
         await _connection.CloseAsync();
         if (rowsAffected < 1)
             throw new AppException("Can`t Insert");

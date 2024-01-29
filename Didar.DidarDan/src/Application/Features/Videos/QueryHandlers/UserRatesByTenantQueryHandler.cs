@@ -1,0 +1,29 @@
+using Application.Features.Videos.DTO;
+using Application.Features.Videos.Queries;
+using Dapper;
+using MediatR;
+using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
+
+namespace Application.Features.Videos.QueryHandlers;
+
+public class UserRatesByTenantQueryHandler : IRequestHandler<UserRateByTenantQuery, IReadOnlyList<GetUserRateByTenantDto>>
+{
+	private readonly SqlConnection _connection;
+
+	public UserRatesByTenantQueryHandler(IConfiguration configuration)
+	{
+		_connection = new SqlConnection(configuration.GetConnectionString("Didar"));
+	}
+
+	public async Task<IReadOnlyList<GetUserRateByTenantDto>> Handle(UserRateByTenantQuery request,
+		CancellationToken cancellationToken)
+	{
+		const string sql =
+			"SELECT  CONCAT(PRMUser.FirstName, ' ', PRMUser.LastName) AS FullName, COALESCE(SUM(videos.Rate), 0) AS TotalRate, PRMUser.PictureFileName AS PictureFileName FROM [DidarMand].[Videos] videos RIGHT JOIN [DidarMand].[accUserBizDomainVideo] accDomainVideo ON videos.Id = accDomainVideo.VideoId RIGHT JOIN accUserBizDomain ON accDomainVideo.accUserBizDomainId = accUserBizDomain.Id RIGHT JOIN PRMUser ON accUserBizDomain.UserId = PRMUser.CommonUserId WHERE accUserBizDomain.BizDomainId = @TenantId GROUP BY CONCAT(PRMUser.FirstName, ' ',  PRMUser.LastName), PRMUser.PictureFileName ORDER BY TotalRate DESC;";
+		var result = (await _connection.QueryAsync<UserDbDto>(sql, request))
+			  .Select(q=>new GetUserRateByTenantDto(q.FullName,q.TotalRate,q.PictureFileName)).ToList();
+		await _connection.CloseAsync();
+		return result;
+	}
+}
