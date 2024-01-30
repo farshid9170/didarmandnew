@@ -27,11 +27,13 @@ public class SeeVideoCommandHandler : IRequestHandler<SeeVideoCommand>
             "INSERT INTO [DidarMand].[accUserBizDomainVideo] (VideoId, accUserBizDomainId) VALUES (@VideoId, @accUserBizDomainId)";
         var accUserBizDomainId = await _connection.QueryFirstAsync<AccUserBizDomainDbDto>(accUserBizDomainsql, request);
         const string checkUserSeenVideo =
-            "select * from [DidarMand].[accUserBizDomainVideo] where VideoId=@VideoId and accUserBizDomainId IN ( @accUserBizDomainIds )";
+            "select * from [DidarMand].[accUserBizDomainVideo] where VideoId=@VideoId and accUserBizDomainId IN  @accUserBizDomainIds ";
         var getIdAccUserBizDomain = await _connection.QueryAsync<Guid>(getIdAccUserBizDomainSql,
             request);
+        
+        
         var rowsSeenVideo = await _connection.QueryFirstOrDefaultAsync(checkUserSeenVideo,
-            new SeeVideoParamInTenantDbDto(request.VideoId, string.Join(',', getIdAccUserBizDomain)));
+            new SeeVideoParamInTenantDbDto(request.VideoId,  getIdAccUserBizDomain));
         if (rowsSeenVideo != null)
             return;
         var rowsAffected = await _connection.ExecuteAsync(sql,
