@@ -49,4 +49,5 @@ app.UseSerilogRequestLogging();
 app.UseHttpsRedirection();
 app.UseCustomExceptionHandler();
 app.MapControllers();
+app.UseStaticFiles();
 app.Run();
