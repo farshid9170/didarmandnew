@@ -24,7 +24,8 @@ public class
             @"SELECT CONCAT(PRMUser.FirstName, ' ', PRMUser.LastName) AS FullName,
        COALESCE(SUM(videos.Rate), 0)                    AS UserRate,
        PRMUser.PictureFileName                          AS PictureFileName,
-       PRMUser.CommonUserId                             as UserId
+       PRMUser.CommonUserId                             as UserId,
+       accUserBizDomain.BizDomainId 
 FROM [DidarMand].[Videos] videos
          RIGHT JOIN [DidarMand].[accUserBizDomainVideo] accDomainVideo ON videos.Id = accDomainVideo.VideoId
          RIGHT JOIN
@@ -33,7 +34,7 @@ FROM [DidarMand].[Videos] videos
                                PRMUser.CommonUserId
 WHERE
     IsDisabled = 0
-GROUP BY CONCAT(PRMUser.FirstName, ' ', PRMUser.LastName), PRMUser.PictureFileName, PRMUser.CommonUserId
+GROUP BY CONCAT(PRMUser.FirstName, ' ', PRMUser.LastName), PRMUser.PictureFileName, PRMUser.CommonUserId , accUserBizDomain.BizDomainId
 ORDER BY UserRate DESC;";
         var getRanksql =
             @"WITH UserRates as  (SELECT accUserBizDomain.UserId, RANK() OVER (ORDER BY SUM(videos.Rate) DESC)
@@ -47,11 +48,12 @@ SELECT Rank,UserId FROM UserRates";
         await using var multi = await _connection.QueryMultipleAsync(sql, request);
         var getUserDetailAndRate = (await multi.ReadAsync<UserWithUserIdDbDto>()).ToList();
         var getUserTenantRate = (await multi.ReadAsync<GetUserRateByTenantDbDto>());
-        var result = (from item in getUserDetailAndRate 
+        var result = (from item in getUserDetailAndRate.Where(q=>q.BizDomainId==request.TenantId) 
+            let userRate=getUserDetailAndRate.Where(q=>q.UserId==item.UserId).Sum(q=>q.UserRate)
             let rank = 
             (getUserTenantRate.FirstOrDefault(q => q.UserId == item.UserId))?.Rank ?? int.MaxValue
-            select new GetUserRateByTenantWithRankDto(item.FullName, item.UserRate, item.PictureFileName, rank)).ToList();
+            select new GetUserRateByTenantWithRankDto(item.FullName, userRate, item.PictureFileName, rank)).ToList();
         await _connection.CloseAsync();
-        return result.OrderBy(q=>q.Rank).Select(q=>new GetUserRateByTenantDto(q.FullName,q.UserRate,q.PictureFileName)).ToList();
+        return result.OrderByDescending(q=>q.UserRate).Select(q=>new GetUserRateByTenantDto(q.FullName,q.UserRate,q.PictureFileName)).ToList();
     }
 }
