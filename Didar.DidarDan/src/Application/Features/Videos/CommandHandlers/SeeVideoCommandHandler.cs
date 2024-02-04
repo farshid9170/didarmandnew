@@ -24,7 +24,7 @@ public class SeeVideoCommandHandler : IRequestHandler<SeeVideoCommand>
         const string accUserBizDomainsql =
             "select Id from accUserBizDomain where BizDomainId=@TenantId and UserId=@UserId";
         const string sql =
-            "INSERT INTO [DidarMand].[accUserBizDomainVideo] (VideoId, accUserBizDomainId) VALUES (@VideoId, @accUserBizDomainId)";
+            "INSERT INTO [DidarMand].[accUserBizDomainVideo] (VideoId, accUserBizDomainId,CreateDateTime) VALUES (@VideoId, @accUserBizDomainId,@CreateDateTime)";
         var accUserBizDomainId = await _connection.QueryFirstAsync<AccUserBizDomainDbDto>(accUserBizDomainsql, request);
         const string checkUserSeenVideo =
             "select * from [DidarMand].[accUserBizDomainVideo] where VideoId=@VideoId and accUserBizDomainId IN  @accUserBizDomainIds ";
@@ -37,7 +37,7 @@ public class SeeVideoCommandHandler : IRequestHandler<SeeVideoCommand>
         if (rowsSeenVideo != null)
             return;
         var rowsAffected = await _connection.ExecuteAsync(sql,
-            new SeeVideoParamDbDto(request.VideoId, accUserBizDomainId.Id));
+            new SeeVideoParamDbDto(request.VideoId, accUserBizDomainId.Id,DateTime.Now));
         await _connection.CloseAsync();
         if (rowsAffected < 1)
             throw new AppException("Can`t Insert");
