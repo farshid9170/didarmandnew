@@ -26,39 +26,66 @@ public class UserDetailQueryHandler : IRequestHandler<UserDetailQuery, GetUserDe
 			"SELECT CONCAT(PRMUser.FirstName, ' ', PRMUser.LastName) AS FullName,TotalRate =0,PictureFileName FROM  PRMUser  WHERE PRMUser.CommonUserId= @UserId;";
 
 		const string baseGetUserTenantRateSql =
-			"WITH UserRates AS (SELECT accUserBizDomain.UserId, RANK() OVER (ORDER BY SUM(videos.Rate) DESC) AS Rank FROM [DidarMand].[Videos] videos JOIN [DidarMand].[accUserBizDomainVideo] accDomainVideo ON videos.Id = accDomainVideo.VideoId JOIN accUserBizDomain ON accDomainVideo.accUserBizDomainId = accUserBizDomain.Id WHERE accUserBizDomain.BizDomainId = (SELECT BizDomainId FROM accUserBizDomain WHERE UserId = @UserId and BizDomainId=@TenantId) GROUP BY accUserBizDomain.UserId)";
-
-		var getUserTenantRateSql =
-			string.Concat(baseGetUserTenantRateSql, "SELECT Rank FROM UserRates WHERE UserId=@UserId;");
-
-		var getUserNotFoundTenantRateSql =
-			string.Concat(baseGetUserTenantRateSql, "SELECT Max(Rank) + 1 AS Rank FROM UserRates ORDER BY Rank DESC;");
-
+			@"SELECT CONCAT(PRMUser.FirstName, ' ', PRMUser.LastName) AS FullName,
+       COALESCE(SUM(videos.Rate), 0)                    AS UserRate,
+       PRMUser.PictureFileName                          AS PictureFileName,
+       PRMUser.CommonUserId                             as UserId,
+       accUserBizDomain.BizDomainId 
+FROM [DidarMand].[Videos] videos
+         RIGHT JOIN [DidarMand].[accUserBizDomainVideo] accDomainVideo ON videos.Id = accDomainVideo.VideoId
+         RIGHT JOIN
+     accUserBizDomain ON accDomainVideo.accUserBizDomainId = accUserBizDomain.Id
+         RIGHT JOIN PRMUser ON accUserBizDomain.UserId =
+                               PRMUser.CommonUserId
+WHERE
+    IsDisabled = 0
+GROUP BY CONCAT(PRMUser.FirstName, ' ', PRMUser.LastName), PRMUser.PictureFileName, PRMUser.CommonUserId , accUserBizDomain.BizDomainId
+ORDER BY UserRate DESC;";
+		
 		const string getUserGlobalRateSql =
-			"WITH UserRates AS (SELECT accUserBizDomain.UserId, RANK() OVER (ORDER BY SUM(videos.Rate) DESC) AS Rank FROM [DidarMand].[Videos] videos JOIN [DidarMand].[accUserBizDomainVideo] accDomainVideo ON videos.Id = accDomainVideo.VideoId JOIN accUserBizDomain ON accDomainVideo.accUserBizDomainId = accUserBizDomain.Id GROUP BY accUserBizDomain.UserId) SELECT Rank FROM UserRates WHERE UserId=@UserId;";
+			"WITH UserRates AS (SELECT accUserBizDomain.UserId, DENSE_RANK() OVER (ORDER BY SUM(videos.Rate) DESC) AS Rank FROM [DidarMand].[Videos] videos JOIN [DidarMand].[accUserBizDomainVideo] accDomainVideo ON videos.Id = accDomainVideo.VideoId JOIN accUserBizDomain ON accDomainVideo.accUserBizDomainId = accUserBizDomain.Id GROUP BY accUserBizDomain.UserId) SELECT Rank FROM UserRates WHERE UserId=@UserId;";
 
 		const string getUserNotFoundGlobalRateSql =
-			"WITH UserRates AS (SELECT accUserBizDomain.UserId, RANK() OVER (ORDER BY SUM(videos.Rate) DESC) AS Rank FROM [DidarMand].[Videos] videos JOIN [DidarMand].[accUserBizDomainVideo] accDomainVideo ON videos.Id = accDomainVideo.VideoId JOIN accUserBizDomain ON accDomainVideo.accUserBizDomainId = accUserBizDomain.Id GROUP BY accUserBizDomain.UserId) SELECT Max(Rank) + 1 as Rank FROM UserRates ";
+			"WITH UserRates AS (SELECT accUserBizDomain.UserId, DENSE_RANK() OVER (ORDER BY SUM(videos.Rate) DESC) AS Rank FROM [DidarMand].[Videos] videos JOIN [DidarMand].[accUserBizDomainVideo] accDomainVideo ON videos.Id = accDomainVideo.VideoId JOIN accUserBizDomain ON accDomainVideo.accUserBizDomainId = accUserBizDomain.Id GROUP BY accUserBizDomain.UserId) SELECT Max(Rank) + 1 as Rank FROM UserRates ";
 
-		var sql = string.Concat(getUserDetailAndRateSql, getUserTenantRateSql, getUserGlobalRateSql);
-		var sqlNotFound = string.Concat(getUserNotFoundDetailAndRateSql, getUserNotFoundTenantRateSql,
+		var sql = string.Concat(getUserDetailAndRateSql, baseGetUserTenantRateSql, getUserGlobalRateSql);
+		var sqlNotFound = string.Concat(getUserNotFoundDetailAndRateSql, 
 			getUserNotFoundGlobalRateSql);
-
+		var getUserTenantRate = 0;
 		await using var multi = await _connection.QueryMultipleAsync(sql, request);
 		var getUserDetailAndRate = (await multi.ReadFirstOrDefaultAsync<UserDbDto>());
-		var getUserTenantRate = (await multi.ReadFirstOrDefaultAsync<GetUserRateDbDto>());
+		var getUserTenantRatedb = (await multi.ReadAsync<UserWithUserIdDbDto>());
+		foreach (var item in getUserTenantRatedb)
+		{
+			if (item.BizDomainId==request.TenantId) 
+			{
+				item.UserRate = getUserTenantRatedb.Where(q=>q.UserId==item.UserId).Sum(q => q.UserRate);
+			}
+		}
+		var groupedItem = getUserTenantRatedb.Where(q => q.BizDomainId == request.TenantId)
+			.GroupBy(q => q.UserRate).OrderByDescending(q=>q.Key);
+
+		foreach (var item in groupedItem.Select((value, i) => new { i, value }))
+		{
+			foreach (var item2 in item.value)
+			{
+				if (item2.UserId==request.UserId)
+					getUserTenantRate = item.i+1;
+			}
+		}
+		
 		var getUserGlobalRate = (await multi.ReadFirstOrDefaultAsync<GetUserRateDbDto>());
 
 		if (getUserDetailAndRate is null)
 		{
 			await using var multiNotFound = await _connection.QueryMultipleAsync(sqlNotFound, request);
 			getUserDetailAndRate ??= await multiNotFound.ReadFirstAsync<UserDbDto>();
-			getUserTenantRate ??= await multiNotFound.ReadFirstOrDefaultAsync<GetUserRateDbDto>();
 			getUserGlobalRate ??= await multiNotFound.ReadFirstOrDefaultAsync<GetUserRateDbDto>();
 		}
+		
 
 		await _connection.CloseAsync();
 		return new GetUserDetailDto(getUserDetailAndRate?.FullName?? "", getUserDetailAndRate?.TotalRate ?? 0,
-			getUserDetailAndRate?.PictureFileName ?? "",getUserTenantRate?.Rank ?? 0, getUserGlobalRate?.Rank ?? 0);
+			getUserDetailAndRate?.PictureFileName ?? "",getUserTenantRate, getUserGlobalRate?.Rank ?? 0);
 	}
 }

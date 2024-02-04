@@ -26,9 +26,9 @@ public class UserHelpSliderQueryHandler : IRequestHandler<UserHelpSliderQuery, U
       
         
         const string getUserGlobalRateSql =
-            "WITH UserRates AS (SELECT accUserBizDomain.UserId, RANK() OVER (ORDER BY SUM(videos.Rate) DESC) AS Rank FROM [DidarMand].[Videos] videos JOIN [DidarMand].[accUserBizDomainVideo] accDomainVideo ON videos.Id = accDomainVideo.VideoId JOIN accUserBizDomain ON accDomainVideo.accUserBizDomainId = accUserBizDomain.Id GROUP BY accUserBizDomain.UserId) SELECT Rank FROM UserRates WHERE UserId=@UserId;";
+            "WITH UserRates AS (SELECT accUserBizDomain.UserId, DENSE_RANK() OVER (ORDER BY SUM(videos.Rate) DESC) AS Rank FROM [DidarMand].[Videos] videos JOIN [DidarMand].[accUserBizDomainVideo] accDomainVideo ON videos.Id = accDomainVideo.VideoId JOIN accUserBizDomain ON accDomainVideo.accUserBizDomainId = accUserBizDomain.Id GROUP BY accUserBizDomain.UserId) SELECT Rank FROM UserRates WHERE UserId=@UserId;";
         const string getUserNotFoundGlobalRateSql =
-            "WITH UserRates AS (SELECT accUserBizDomain.UserId, RANK() OVER (ORDER BY SUM(videos.Rate) DESC) AS Rank FROM [DidarMand].[Videos] videos JOIN [DidarMand].[accUserBizDomainVideo] accDomainVideo ON videos.Id = accDomainVideo.VideoId JOIN accUserBizDomain ON accDomainVideo.accUserBizDomainId = accUserBizDomain.Id GROUP BY accUserBizDomain.UserId) SELECT Max(Rank) + 1 as Rank FROM UserRates ;";
+            "WITH UserRates AS (SELECT accUserBizDomain.UserId, DENSE_RANK() OVER (ORDER BY SUM(videos.Rate) DESC) AS Rank FROM [DidarMand].[Videos] videos JOIN [DidarMand].[accUserBizDomainVideo] accDomainVideo ON videos.Id = accDomainVideo.VideoId JOIN accUserBizDomain ON accDomainVideo.accUserBizDomainId = accUserBizDomain.Id GROUP BY accUserBizDomain.UserId) SELECT Max(Rank) + 1 as Rank FROM UserRates ;";
         var sql = string.Concat(getUserGlobalRateSql,seeSql);
         await using var multi = await _connection.QueryMultipleAsync(sql, request);
         var getUserGlobalRate = (await multi.ReadFirstOrDefaultAsync<GetUserRateDbDto>());
