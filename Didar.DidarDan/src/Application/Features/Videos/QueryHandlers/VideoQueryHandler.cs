@@ -35,7 +35,6 @@ public class VideoQueryHandler : IRequestHandler<VideoQuery, IReadOnlyList<GetAl
             }
 
         }
-
-        return result;
+        return result.OrderByDescending(q=>q.Id).ToList();
     }
 }
