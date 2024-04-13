@@ -75,4 +75,17 @@ public class DidarMandController : BaseController
     {
         return Ok(await _mediator.Send(new UserHelpSliderQuery(dto.UserId)));
     }
+
+    [HttpPost]
+    public async Task<IActionResult> AddWinners(AddWinnerRequestDto dto)
+    {
+        return Ok(await _mediator.Send(new AddWinnersCommand(dto.Winners,dto.WonDate,dto.VideoUrl)));
+    }
+
+
+    [HttpPost]
+    public async Task<IActionResult> GetWinners(DateTime date)
+    {
+        return Ok(await _mediator.Send(new WinnerQuery(date)));
+    }
 }
