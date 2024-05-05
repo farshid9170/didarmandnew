@@ -28,7 +28,7 @@ public class WinnerQueryHandler : IRequestHandler<WinnerQuery, GetWinnersRespons
         var (hasPrevious, hasNext) = await HasPreviousAndNextLottery(request.date);
         var title = GetTitleByKey(GetKey(request.date));
 
-        return new GetWinnersResponseDto(items, hasNext, hasPrevious, title,lottery?.VideoUrl);
+        return new GetWinnersResponseDto(items, hasNext, hasPrevious, title,lottery?.VideoUrl,lottery?.VideoThumbnail);
     }
 
 
@@ -47,7 +47,7 @@ public class WinnerQueryHandler : IRequestHandler<WinnerQuery, GetWinnersRespons
 
     private async Task<GetLotteryDto?> GetLotteryByKey(string key)
     {
-        var getLotteryIdSql = $"SELECT Id ,VideoUrl FROM [DidarMand].Lottery WHERE PersianMonthAndYear = '{key}'";
+        var getLotteryIdSql = $"SELECT Id ,VideoUrl ,VideoThumbnail FROM [DidarMand].Lottery WHERE PersianMonthAndYear = '{key}'";
         return await _connection.QueryFirstOrDefaultAsync<GetLotteryDto>(getLotteryIdSql);
     }
 
