@@ -62,7 +62,7 @@ public class AddWinnersCommandHandler : IRequestHandler<AddWinnersCommand, List<
 
     private async Task<GetLotteryDto?> GetLotteryByDate(DateTime wonDate)
     {
-        var getLotteryIdSql = $"SELECT Id ,VideoUrl FROM [DidarMand].Lottery WHERE PersianMonthAndYear = '{GetKey(wonDate)}'";
+        var getLotteryIdSql = $"SELECT Id ,VideoUrl,VideoThumbnail FROM [DidarMand].Lottery WHERE PersianMonthAndYear = '{GetKey(wonDate)}'";
         return await _connection.QueryFirstOrDefaultAsync<GetLotteryDto>(getLotteryIdSql);
     }
 
