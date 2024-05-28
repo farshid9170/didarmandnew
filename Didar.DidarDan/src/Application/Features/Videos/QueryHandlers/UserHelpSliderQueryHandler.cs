@@ -22,7 +22,7 @@ public class UserHelpSliderQueryHandler : IRequestHandler<UserHelpSliderQuery, U
         CancellationToken cancellationToken)
     {
         const string seeSql =
-            "select videos.Id ,videos.URL,videos.Rate,videos.Thumbnail,accDomainVideo.accUserBizDomainId, PRMUser.CommonUserId UserId,videos.Title , videos.Description  from [DidarMand].[Videos] videos left join [DidarMand].[accUserBizDomainVideo] accDomainVideo on videos.Id = accDomainVideo.VideoId left join accUserBizDomain on accDomainVideo.accUserBizDomainId=accUserBizDomain.Id left join PRMUser on accUserBizDomain.UserId = PRMUser.CommonUserId ";
+            "select videos.Id ,videos.URL,videos.Rate,videos.Thumbnail,videos.IsPinned,accDomainVideo.accUserBizDomainId, PRMUser.CommonUserId UserId,videos.Title , videos.Description  from [DidarMand].[Videos] videos left join [DidarMand].[accUserBizDomainVideo] accDomainVideo on videos.Id = accDomainVideo.VideoId left join accUserBizDomain on accDomainVideo.accUserBizDomainId=accUserBizDomain.Id left join PRMUser on accUserBizDomain.UserId = PRMUser.CommonUserId ";
       
         
         const string getUserGlobalRateSql =
