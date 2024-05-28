@@ -21,7 +21,7 @@ public class VideoQueryHandler : IRequestHandler<VideoQuery, IReadOnlyList<GetAl
         CancellationToken cancellationToken)
     {
         const string sql =
-            "select videos.Id ,videos.URL,videos.Rate,videos.Thumbnail,accDomainVideo.accUserBizDomainId, PRMUser.CommonUserId UserId,videos.Title," +
+            "select videos.Id ,videos.URL,videos.Rate,videos.Thumbnail,videos.IsPinned,accDomainVideo.accUserBizDomainId, PRMUser.CommonUserId UserId,videos.Title," +
             "videos.Description  from [DidarMand].[Videos] videos left join [DidarMand].[accUserBizDomainVideo] accDomainVideo on videos.Id = accDomainVideo.VideoId left join accUserBizDomain on accDomainVideo.accUserBizDomainId=accUserBizDomain.Id left join PRMUser on accUserBizDomain.UserId = PRMUser.CommonUserId";
         var data = await _connection.QueryAsync<VideoResponseDbDto>(sql, request);
         var grouped = data.GroupBy(x => x.Id).ToList();
@@ -31,7 +31,7 @@ public class VideoQueryHandler : IRequestHandler<VideoQuery, IReadOnlyList<GetAl
             foreach (var videoResponseDbDto in item)
             {
                 if (result.All(m => m.Id != videoResponseDbDto.Id))
-                    result.Add(new GetAllVideoWithShowDto(videoResponseDbDto.Id, videoResponseDbDto.URL, videoResponseDbDto.Rate, videoResponseDbDto.Thumbnail, item.Any(m => m.UserId == request.UserId), videoResponseDbDto.Title, videoResponseDbDto.Description));
+                    result.Add(new GetAllVideoWithShowDto(videoResponseDbDto.Id, videoResponseDbDto.URL, videoResponseDbDto.Rate, videoResponseDbDto.Thumbnail, item.Any(m => m.UserId == request.UserId), videoResponseDbDto.Title, videoResponseDbDto.Description,videoResponseDbDto.IsPinned));
             }
 
         }
