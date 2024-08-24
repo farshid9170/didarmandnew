@@ -1,11 +1,10 @@
 ﻿using Application.Features.Videos.DTO;
 using Application.Features.Videos.Queries;
+using Dapper;
 using MediatR;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using System.Globalization;
-using Dapper;
-using Didar.Common.WebFramework;
 
 namespace Application.Features.Videos.QueryHandlers;
 public class WinnerQueryHandler : IRequestHandler<WinnerQuery, GetWinnersResponseDto>
@@ -23,20 +22,20 @@ public class WinnerQueryHandler : IRequestHandler<WinnerQuery, GetWinnersRespons
         var items = new List<WinnerDto>();
         var lottery = await GetLotteryByKey(GetKey(request.date));
         if (lottery != null)
-            items =  await GetLotteryWinners(lottery.Id);
+            items = await GetLotteryWinners(lottery.Id);
 
         var (hasPrevious, hasNext) = await HasPreviousAndNextLottery(request.date);
         var title = GetTitleByKey(GetKey(request.date));
 
-        return new GetWinnersResponseDto(items, hasNext, hasPrevious, title,lottery?.VideoUrl,lottery?.VideoThumbnail);
+        return new GetWinnersResponseDto(items, hasNext, hasPrevious, title, lottery?.VideoUrl, lottery?.VideoThumbnail);
     }
 
 
-    private async Task<(bool hasPrevious,bool hasNext)> HasPreviousAndNextLottery(DateTime date)
+    private async Task<(bool hasPrevious, bool hasNext)> HasPreviousAndNextLottery(DateTime date)
     {
         var previousCount = await _connection.QueryFirstAsync<int>($"SELECT COUNT(*) FROM DidarMand.Lottery WHERE PersianMonthAndYear = '{GetKey(date.AddMonths(-1))}'");
         var nextCount = await _connection.QueryFirstAsync<int>($"SELECT COUNT(*) FROM DidarMand.Lottery WHERE PersianMonthAndYear = '{GetKey(date.AddMonths(1))}'");
-        
+
         return (previousCount > 0, nextCount > 0);
     }
     private async Task<List<WinnerDto>> GetLotteryWinners(int lotteryId)

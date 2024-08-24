@@ -1,0 +1,51 @@
+[
+  {
+    "Id": "BDDFF4E4-5685-467E-883C-D1E6E8384A8D",
+    "StepId": "87010A37-8059-4AB8-9718-88601C3BD0E5",
+    "Title": "شاهنامه",
+    "Url": "https://www.example.com/link1",
+    "IsVisable": true
+  },
+  {
+    "Id": "061FA2C2-11FA-40C6-9C81-976F4E624946",
+    "StepId": "0B3E16CD-333C-4A3E-9AD4-B48254DD7E97",
+    "Title": "سیمین",
+    "Url": "https://www.example.com/link2",
+    "IsVisable": true
+  },
+  {
+    "Id": "262D3557-BFF6-4F54-B99A-4709DC9B08B9",
+    "StepId": "B0F2454B-B375-4D1B-8CAE-32CE77BAAE08",
+    "Title": "قصه‌های دیگر",
+    "Url": "https://www.example.com/link3",
+    "IsVisable": true
+  },
+  {
+    "Id": "DC29CCF0-5988-4B12-A64E-2C5A0E2B621A",
+    "StepId": "0C83044A-D87A-438A-8DDB-1DFBF589C5BB",
+    "Title": "بازی سال",
+    "Url": "https://www.example.com/link4",
+    "IsVisable": true
+  },
+  {
+    "Id": "8A525389-1B3B-4341-9CE0-74D81077553D",
+    "StepId": "710CE24C-82B7-4211-8A3B-5F6E10831443",
+    "Title": "گنجینه",
+    "Url": "https://www.example.com/link5",
+    "IsVisable": true
+  },
+  {
+    "Id": "FEEB32FB-10C1-4ECA-B430-B0FAF89F7559",
+    "StepId": "F5C7FE20-7D57-4A62-A087-451D352530E5",
+    "Title": "در انتظار",
+    "Url": "https://www.example.com/link6",
+    "IsVisable": true
+  },
+  {
+    "Id": "2CDC9AE6-5CB8-41B6-9CB4-4AC9F6A64DE8",
+    "StepId": "0B3696EF-21FF-4E41-AC5B-B3E8027F9971",
+    "Title": "شهرزاد",
+    "Url": "https://www.example.com/link7",
+    "IsVisable": true
+  }
+]

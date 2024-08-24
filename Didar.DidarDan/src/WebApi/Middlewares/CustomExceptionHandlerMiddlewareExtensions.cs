@@ -1,8 +1,8 @@
-using System.Net;
 using Didar.Common.WebFramework;
 using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
+using System.Net;
 
 namespace WebApi.Middlewares;
 
@@ -47,7 +47,8 @@ public class CustomExceptionHandlerMiddleware
 
             var dic = new Dictionary<string, string>
             {
-                ["Exception"] = exception.Message, ["StackTrace"] = exception.StackTrace!
+                ["Exception"] = exception.Message,
+                ["StackTrace"] = exception.StackTrace!
             };
             if (exception.InnerException != null)
             {
@@ -93,7 +94,8 @@ public class CustomExceptionHandlerMiddleware
 
             var dic = new Dictionary<string, string>
             {
-                ["Exception"] = $"{message} {exception.Message}", ["StackTrace"] = exception.StackTrace!
+                ["Exception"] = $"{message} {exception.Message}",
+                ["StackTrace"] = exception.StackTrace!
             };
             message = JsonConvert.SerializeObject(dic);
 #endif
@@ -124,7 +126,8 @@ public class CustomExceptionHandlerMiddleware
             {
                 var dic = new Dictionary<string, string>
                 {
-                    ["Exception"] = exception.Message, ["StackTrace"] = exception.StackTrace!
+                    ["Exception"] = exception.Message,
+                    ["StackTrace"] = exception.StackTrace!
                 };
                 if (exception is SecurityTokenExpiredException tokenException)
                     dic.Add("Expires", tokenException.Expires.ToString());

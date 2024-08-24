@@ -65,11 +65,11 @@ ORDER BY UserRate DESC;";
         {
             foreach (var item2 in item.value)
             {
-                if (item.value.All(q=>q.UserId!=request.UserId))
+                if (item.value.All(q => q.UserId != request.UserId))
                     countUserTop++;
                 if (item2.UserId == request.UserId)
                 {
-                    getUserTenantRate = countUserTop+1;
+                    getUserTenantRate = countUserTop + 1;
                     break;
                 }
             }
@@ -82,7 +82,7 @@ ORDER BY UserRate DESC;";
             getUserGlobalRate = new GetUserRateDbDto(0);
             await using var multiNotFound = await _connection.QueryMultipleAsync(sqlNotFound, request);
             getUserDetailAndRate ??= await multiNotFound.ReadFirstAsync<UserDbDto>();
-            getUserGlobalRate.Rank = ((await multiNotFound.ReadAsync<GetUserRateDbDto>()).ToList().Count())+1;
+            getUserGlobalRate.Rank = ((await multiNotFound.ReadAsync<GetUserRateDbDto>()).ToList().Count()) + 1;
         }
 
 

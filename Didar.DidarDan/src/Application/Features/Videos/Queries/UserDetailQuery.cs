@@ -3,4 +3,4 @@ using MediatR;
 
 namespace Application.Features.Videos.Queries;
 
-public record UserDetailQuery(Guid UserId,Guid TenantId): IRequest<GetUserDetailDto>;
+public record UserDetailQuery(Guid UserId, Guid TenantId) : IRequest<GetUserDetailDto>;

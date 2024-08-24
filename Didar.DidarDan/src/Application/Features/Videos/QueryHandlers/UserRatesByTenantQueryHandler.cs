@@ -44,16 +44,16 @@ ON videos.Id = accDomainVideo.VideoId JOIN accUserBizDomain ON accDomainVideo.ac
 and accUserBizDomain.IsDisabled = 0
 GROUP BY accUserBizDomain.UserId)
 SELECT Rank,UserId FROM UserRates";
-        var sql = string.Concat(getUserAndRate,getRanksql);
+        var sql = string.Concat(getUserAndRate, getRanksql);
         await using var multi = await _connection.QueryMultipleAsync(sql, request);
         var getUserDetailAndRate = (await multi.ReadAsync<UserWithUserIdDbDto>()).ToList();
         var getUserTenantRate = (await multi.ReadAsync<GetUserRateByTenantDbDto>());
-        var result = (from item in getUserDetailAndRate.Where(q=>q.BizDomainId==request.TenantId) 
-            let userRate=getUserDetailAndRate.Where(q=>q.UserId==item.UserId).Sum(q=>q.UserRate)
-            let rank = 
-            (getUserTenantRate.FirstOrDefault(q => q.UserId == item.UserId))?.Rank ?? int.MaxValue
-            select new GetUserRateByTenantWithRankDto(item.FullName, userRate, item.PictureFileName, rank)).ToList();
+        var result = (from item in getUserDetailAndRate.Where(q => q.BizDomainId == request.TenantId)
+                      let userRate = getUserDetailAndRate.Where(q => q.UserId == item.UserId).Sum(q => q.UserRate)
+                      let rank =
+                      (getUserTenantRate.FirstOrDefault(q => q.UserId == item.UserId))?.Rank ?? int.MaxValue
+                      select new GetUserRateByTenantWithRankDto(item.FullName, userRate, item.PictureFileName, rank, item.UserId, item.BizDomainId)).ToList();
         await _connection.CloseAsync();
-        return result.OrderByDescending(q=>q.UserRate).Select(q=>new GetUserRateByTenantDto(q.FullName,q.UserRate,q.PictureFileName)).ToList();
+        return result.OrderByDescending(q => q.UserRate).Select(q => new GetUserRateByTenantDto(q.FullName, q.UserRate, q.PictureFileName, q.UserId, q.BizDomainId)).ToList();
     }
 }
