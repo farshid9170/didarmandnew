@@ -28,17 +28,17 @@ namespace WebApi.Controllers.v1
             return Ok(await _didarDanRepository.GetVideosBasedOnStepIdAsync(accUserBizDomainId, stepId));
         }
 
+        [HttpGet]
+        public async Task<IActionResult> UserRates(Guid accUserBizDomainId, Guid bizDomainId)
+        {
+            return Ok(await _didarDanRepository.GetUserRatesAsync(accUserBizDomainId, bizDomainId));
+        }
+
         [HttpPost]
         public async Task<IActionResult> AddVideoAsWatchedVideo([FromBody] AddVideoAsWatchedVideoCommand command)
         {
             await _didarDanRepository.AddVideoAsWatchedVideoAsync(command);
             return Ok();
-        }
-
-        [HttpGet]
-        public async Task<IActionResult> UserRates(Guid accUserBizDomainId,Guid bizDomainId)
-        {
-            return Ok(await _didarDanRepository.GetUserRatesAsync(accUserBizDomainId, bizDomainId));
         }
     }
 }

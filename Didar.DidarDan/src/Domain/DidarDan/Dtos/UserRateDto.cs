@@ -2,8 +2,8 @@
 {
     public class UserRateDto
     {
-        public double UserRate { get; set; }
-        public double UserRateAmongCoWorker { get; set; }
-        public double UserRateAmongAllDidarUsers { get; set; }
+        public string UserRate { get; set; }
+        public string UserRateAmongCoWorker { get; set; }
+        public string UserRateAmongAllDidarUsers { get; set; }
     }
 }
