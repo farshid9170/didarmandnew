@@ -28,7 +28,7 @@ namespace WebApi.Controllers.v1
             return Ok(await _didarDanRepository.GetVideosBasedOnStepIdAsync(accUserBizDomainId, stepId));
         }
 
-        [HttpGet]
+        [HttpGet("{accUserBizDomainId}/{bizDomainId}")]
         public async Task<IActionResult> UserRates(Guid accUserBizDomainId, Guid bizDomainId)
         {
             return Ok(await _didarDanRepository.GetUserRatesAsync(accUserBizDomainId, bizDomainId));
