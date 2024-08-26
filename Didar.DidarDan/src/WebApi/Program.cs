@@ -6,6 +6,7 @@ using Didar.Common.WebFramework.Serilog;
 using Didar.Common.WebFramework.Swagger;
 using Domain.DidarDan.Services;
 using Infrastructure;
+using Infrastructure.Services;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.EntityFrameworkCore;
 using OpenTelemetry.Metrics;

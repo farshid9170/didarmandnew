@@ -5,18 +5,18 @@ using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 
-namespace Infrastructure
+namespace Infrastructure.Services
 {
     public class DidarDanRepository : IDidarDanRepository
     {
-        //todo: refactor this
         private readonly DidarDanDbContext _didarDanContext;
-        private SqlConnection _connection = new SqlConnection("Server=192.168.120.76;Database=Didar.me;user id=sa;password=didar@123456;TrustServerCertificate=True;MultipleActiveResultSets=true");
+
+        private SqlConnection _connection;
 
         public DidarDanRepository(DidarDanDbContext context, IConfiguration configuration)
         {
             _didarDanContext = context;
-            //_connection = new SqlConnection(configuration.GetConnectionString(connection));
+            _connection = new SqlConnection(configuration.GetConnectionString("Didar"));
         }
 
         public async Task AddVideoAsWatchedVideoAsync(AddVideoAsWatchedVideoCommand command)
