@@ -161,7 +161,8 @@ namespace Infrastructure.Services
                     Id = item.Id,
                     Title = item.Title,
                     IsVisable = item.IsVisable,
-                    Url = item.Url
+                    Url = item.Url,
+                    Description = item.Description
                 };
 
                 videoDto.Add(video);

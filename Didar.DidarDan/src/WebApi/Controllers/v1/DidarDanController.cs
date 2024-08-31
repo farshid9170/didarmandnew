@@ -7,7 +7,6 @@ using Microsoft.AspNetCore.Authorization;
 namespace WebApi.Controllers.v1
 {
     [ApiVersion("1"), AllowAnonymous]
-    [Route("[controller]/[action]")]
     public class DidarDanController : BaseController
     {
         private readonly IDidarDanRepository _didarDanRepository;
