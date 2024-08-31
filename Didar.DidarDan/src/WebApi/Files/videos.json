@@ -4,6 +4,7 @@
     "StepId": "87010A37-8059-4AB8-9718-88601C3BD0E5",
     "Title": "شاهنامه",
     "Url": "https://www.example.com/link1",
+    "Description": "V1",
     "IsVisable": true
   },
   {
@@ -11,6 +12,7 @@
     "StepId": "0B3E16CD-333C-4A3E-9AD4-B48254DD7E97",
     "Title": "سیمین",
     "Url": "https://www.example.com/link2",
+    "Description": "V1",
     "IsVisable": true
   },
   {
@@ -18,6 +20,7 @@
     "StepId": "B0F2454B-B375-4D1B-8CAE-32CE77BAAE08",
     "Title": "قصه‌های دیگر",
     "Url": "https://www.example.com/link3",
+    "Description": "V1",
     "IsVisable": true
   },
   {
@@ -25,6 +28,7 @@
     "StepId": "0C83044A-D87A-438A-8DDB-1DFBF589C5BB",
     "Title": "بازی سال",
     "Url": "https://www.example.com/link4",
+    "Description": "V1",
     "IsVisable": true
   },
   {
@@ -32,6 +36,7 @@
     "StepId": "710CE24C-82B7-4211-8A3B-5F6E10831443",
     "Title": "گنجینه",
     "Url": "https://www.example.com/link5",
+    "Description": "V1",
     "IsVisable": true
   },
   {
@@ -39,6 +44,7 @@
     "StepId": "F5C7FE20-7D57-4A62-A087-451D352530E5",
     "Title": "در انتظار",
     "Url": "https://www.example.com/link6",
+    "Description": "V1",
     "IsVisable": true
   },
   {
@@ -46,6 +52,7 @@
     "StepId": "0B3696EF-21FF-4E41-AC5B-B3E8027F9971",
     "Title": "شهرزاد",
     "Url": "https://www.example.com/link7",
+    "Description": "V1",
     "IsVisable": true
   }
 ]

@@ -7,6 +7,5 @@ namespace Domain.DidarDan.Services
         Task<Dictionary<Guid, int>> GetUserPassedStepsAsync(Guid accUserBizDomainId);
         Task<List<VideoDto>> GetVideosBasedOnStepIdAsync(Guid accUserBizDomainId, Guid stepId);
         Task AddVideoAsWatchedVideoAsync(AddVideoAsWatchedVideoCommand command);
-        Task<UserRateDto> GetUserRatesAsync(Guid accUserBizDomainId, Guid bizDomainId);
     }
 }

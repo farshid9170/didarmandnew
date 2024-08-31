@@ -52,8 +52,8 @@ SELECT Rank,UserId FROM UserRates";
                       let userRate = getUserDetailAndRate.Where(q => q.UserId == item.UserId).Sum(q => q.UserRate)
                       let rank =
                       (getUserTenantRate.FirstOrDefault(q => q.UserId == item.UserId))?.Rank ?? int.MaxValue
-                      select new GetUserRateByTenantWithRankDto(item.FullName, userRate, item.PictureFileName, rank, item.UserId, item.BizDomainId)).ToList();
+                      select new GetUserRateByTenantWithRankDto(item.FullName, userRate, item.PictureFileName, rank)).ToList();
         await _connection.CloseAsync();
-        return result.OrderByDescending(q => q.UserRate).Select(q => new GetUserRateByTenantDto(q.FullName, q.UserRate, q.PictureFileName, q.UserId, q.BizDomainId)).ToList();
+        return result.OrderByDescending(q => q.UserRate).Select(q => new GetUserRateByTenantDto(q.FullName, q.UserRate, q.PictureFileName)).ToList();
     }
 }
