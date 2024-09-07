@@ -85,45 +85,6 @@ namespace Infrastructure.Services
             }
         }
 
-        private double CalculateTotalRateForUsersNotWatchedVideos(List<GetAllUserRateDto> allusersNotWatchedVideosallUsers, int baseScore)
-        {
-            return (from didarDanUsers in allusersNotWatchedVideosallUsers
-                    select didarDanUsers.UserRate * baseScore).Sum();
-        }
-
-        private double CalculateTotalRateForAllUsersWatchedVideos(Dictionary<Guid, double> usersRecentScore,
-            List<GetAllUserRateDto> usersWatchedVideos)
-        {
-            return (from didarDanUsers in usersWatchedVideos
-                    join users in usersRecentScore on didarDanUsers.AccUserBizDomainId equals users.Key
-                    select didarDanUsers.UserRate * users.Value).Sum();
-        }
-
-        private double CalculateTotalRateForCurrentUserCoworkers(Dictionary<Guid, double> usersRecentScore,
-            List<GetUserRateByTenantWithRateDto> usersWatchedVideos)
-        {
-            return (from didarDanUsers in usersWatchedVideos
-                    join users in usersRecentScore on didarDanUsers.UserId equals users.Key
-                    select didarDanUsers.UserRate * users.Value).Sum();
-        }
-
-        private double CalculateTotalRateForUsersNotWatchedVideosInDidarDan(List<GetUserRateByTenantWithRateDto> usersNotWatchedVideos, int baseScore)
-        {
-            return (from didarDanUsers in usersNotWatchedVideos
-                    select didarDanUsers.UserRate * baseScore).Sum();
-        }
-
-        public record UserRateByTenantQuery(Guid TenantId);
-
-        public record UseId(Guid UserId);
-
-        private Dictionary<Guid, double> GetUsersRecentScore(IEnumerable<Guid> usersWatchedVideos,
-            List<Domain.DidarDan.AccUserBizDomainVideo> didarDanUsers)
-        {
-            return didarDanUsers.Where(u => usersWatchedVideos.Contains(u.AccUserBizDomainId))
-                                .ToDictionary(a => a.AccUserBizDomainId, a => a.RecentScore);
-        }
-
         public async Task<List<VideoDto>> GetVideosBasedOnStepIdAsync(Guid accUserBizDomainId, Guid stepId)
         {
             //todo: can validate user id
@@ -154,13 +115,14 @@ namespace Infrastructure.Services
 
 
             var videos = await _didarDanContext.Videos.Where(video => video.StepId == stepId && video.IsVisable == true).ToListAsync();
+            var watchedVideos = _didarDanContext.AccUserBizDomainVideos.Select(v => v.VideoId).Intersect(videos.Select(v => v.Id)).ToList();
             foreach (var item in videos)
             {
                 var video = new VideoDto
                 {
                     Id = item.Id,
                     Title = item.Title,
-                    IsVisable = item.IsVisable,
+                    IsPlayed = IsVideoPlayed(item.Id, watchedVideos),
                     Url = item.Url,
                     Description = item.Description
                 };
@@ -171,30 +133,19 @@ namespace Infrastructure.Services
             return videoDto;
         }
 
+        private bool IsVideoPlayed(Guid videoId, List<Guid> watchedVideos)
+        {
+            if (watchedVideos.Any())
+            {
+                return watchedVideos.Any(v => v == videoId);
+            }
+
+            else return false;
+        }
+
         private async Task<bool> IsStepIdExist(Guid stepId)
         {
             return await _didarDanContext.Steps.AnyAsync(s => s.Id == stepId);
         }
-
-        public class UserWithUserIdDbDto
-        {
-            public UserWithUserIdDbDto(int UserRate, Guid UserId, Guid BizDomainId, Guid AccUserBizDomainId)
-            {
-                this.UserRate = UserRate;
-                this.UserId = UserId;
-                this.BizDomainId = BizDomainId;
-                this.AccUserBizDomainId = AccUserBizDomainId;
-            }
-            public int UserRate { get; set; }
-            public Guid UserId { get; set; }
-            public Guid BizDomainId { get; set; }
-            public Guid AccUserBizDomainId { get; set; }
-        };
-
-        public record GetUserRateByTenantWithRateDto(int UserRate, Guid UserId, Guid BizDomainId, Guid AccUserBizDomainId);
-
-        public record GetAllUserRateDto(int UserRate, Guid UserId, Guid BizDomainId, Guid AccUserBizDomainId);
-
-        public record GetCurrentUserRate(int UserRate, Guid UserId, Guid BizDomainId, Guid AccUserBizDomainId);
     }
 }
