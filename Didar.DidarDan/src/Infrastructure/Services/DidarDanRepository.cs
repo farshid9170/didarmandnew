@@ -4,6 +4,7 @@ using Domain.DidarDan.Services;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using NetTopologySuite.Index.HPRtree;
 
 namespace Infrastructure.Services
 {
@@ -75,7 +76,38 @@ namespace Infrastructure.Services
             {
                 var videoStepId = await _didarDanContext.Videos.Where(v => v.Id == lastWatchedVideoId).Select(v => v.StepId).FirstOrDefaultAsync();
                 var currentStepCode = await _didarDanContext.Steps.Where(s => s.Id == videoStepId).Select(s => s.Code).FirstOrDefaultAsync();
-                return await _didarDanContext.Steps.Where(s => s.Code <= currentStepCode).OrderBy(s => s.Code).ToDictionaryAsync(v => v.Id, v => v.Code);
+                var userValidSteps = await _didarDanContext.Steps.Where(s => s.Code <= currentStepCode).Select(s => new
+                {
+                    s.Id,
+                    s.Code,
+                }).ToListAsync();
+
+                foreach (var item in userValidSteps)
+                {
+                    userSteps.Add(item.Id, item.Code);
+                }
+
+                var currntStepVideoIds = await _didarDanContext.Videos.Where(v => v.StepId == videoStepId).Select(v => v.Id).ToListAsync();
+                var isUserWatchedAllCurrentStapVideos = await _didarDanContext.AccUserBizDomainVideos.AnyAsync(a =>
+                a.AccUserBizDomainId == accUserBizDomainId && currntStepVideoIds.Contains(a.VideoId));
+
+                if (isUserWatchedAllCurrentStapVideos)
+                {
+                    var lastStep = 7;
+                    if (currentStepCode != lastStep)
+                    {
+                        currentStepCode++;
+                        var userNextStep = await _didarDanContext.Steps.Where(s => s.Code == currentStepCode).Select(s => new
+                        {
+                            s.Id,
+                            s.Code,
+                        }).FirstOrDefaultAsync();
+
+                        userSteps.Add(userNextStep!.Id, userNextStep.Code);
+                    }
+                }
+
+                return userSteps.OrderBy(s => s.Value).ToDictionary();
             }
 
             else
