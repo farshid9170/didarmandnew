@@ -22,7 +22,7 @@ namespace Infrastructure.Services
 
         public async Task AddVideoAsWatchedVideoAsync(AddVideoAsWatchedVideoCommand command)
         {
-            //todo: can validate video and user id
+            //todo: refactor for sure required
             var IsWatched = await _didarDanContext.AccUserBizDomainVideos.AnyAsync(v => v.VideoId == command.VideoId && v.AccUserBizDomainId == command.AccUserBizDomainId);
             var baseScore = 1;
             var userWithNoScore = 0;
@@ -34,23 +34,6 @@ namespace Infrastructure.Services
                                                            .Select(a => a.RecentScore)
                                                            .FirstOrDefaultAsync();
 
-                if (userRecentScore != userWithNoScore)
-                {
-                    var currentStepId = await _didarDanContext.Videos.Where(v => v.Id == command.VideoId).Select(v => v.StepId).FirstOrDefaultAsync();
-                    var allCurrentStepVideoIds = await _didarDanContext.Videos.Where(v => v.StepId == currentStepId).Select(v => v.Id).ToListAsync();
-                    var isUserWatchAllVideosOfCurrentStep = await _didarDanContext.AccUserBizDomainVideos.AllAsync(v => allCurrentStepVideoIds.Contains(v.VideoId) && v.AccUserBizDomainId == command.AccUserBizDomainId);
-                    if (isUserWatchAllVideosOfCurrentStep)
-                    {
-                        var currentStepConstValue = await _didarDanContext.Steps.Where(s => s.Id == currentStepId).Select(v => v.ConstValue).FirstOrDefaultAsync();
-                        userRecentScore = currentStepConstValue;
-                    }
-                }
-
-                else
-                {
-                    userRecentScore = baseScore;
-                }
-
                 var accUserBizDomainVideo = new Domain.DidarDan.AccUserBizDomainVideo
                 {
                     VideoId = command.VideoId,
@@ -60,6 +43,50 @@ namespace Infrastructure.Services
                 };
 
                 await _didarDanContext.AccUserBizDomainVideos.AddAsync(accUserBizDomainVideo);
+                await _didarDanContext.SaveChangesAsync();
+
+                if (userRecentScore != userWithNoScore)
+                {
+                    var currentStepId = await _didarDanContext.Videos.Where(v => v.Id == command.VideoId).Select(v => v.StepId).FirstOrDefaultAsync();
+                    var allCurrentStepVideoIds = await _didarDanContext.Videos.Where(v => v.StepId == currentStepId).Select(v => v.Id).ToListAsync();
+                    var isUserWatchAllVideosOfCurrentStep = await _didarDanContext.AccUserBizDomainVideos.AnyAsync(v =>
+                    allCurrentStepVideoIds.Contains(v.VideoId) && v.AccUserBizDomainId == command.AccUserBizDomainId);
+
+                    if (isUserWatchAllVideosOfCurrentStep)
+                    {
+                        var currentStepConstValue = await _didarDanContext.Steps.Where(s => s.Id == currentStepId).Select(v => v.ConstValue).FirstOrDefaultAsync();
+                        var getLastWatchedVideo = await _didarDanContext.AccUserBizDomainVideos.FirstOrDefaultAsync(v => v.VideoId == command.VideoId && v.AccUserBizDomainId == command.AccUserBizDomainId);
+                        getLastWatchedVideo!.RecentScore = currentStepConstValue;
+                    }
+
+                    else
+                    {
+                        var getLastWatchedVideo = await _didarDanContext.AccUserBizDomainVideos.FirstOrDefaultAsync(v => v.VideoId == command.VideoId && v.AccUserBizDomainId == command.AccUserBizDomainId);
+                        getLastWatchedVideo!.RecentScore = userRecentScore;
+                    }
+                }
+
+                if (userRecentScore == userWithNoScore)
+                {
+                    var currentStepId = await _didarDanContext.Videos.Where(v => v.Id == command.VideoId).Select(v => v.StepId).FirstOrDefaultAsync();
+                    var allCurrentStepVideoIds = await _didarDanContext.Videos.Where(v => v.StepId == currentStepId).Select(v => v.Id).ToListAsync();
+                    var isUserWatchAllVideosOfCurrentStep = await _didarDanContext.AccUserBizDomainVideos.AnyAsync(v =>
+                    allCurrentStepVideoIds.Contains(v.VideoId) && v.AccUserBizDomainId == command.AccUserBizDomainId);
+
+                    if (isUserWatchAllVideosOfCurrentStep)
+                    {
+                        var currentStepConstValue = await _didarDanContext.Steps.Where(s => s.Id == currentStepId).Select(v => v.ConstValue).FirstOrDefaultAsync();
+                        var getLastWatchedVideo = await _didarDanContext.AccUserBizDomainVideos.FirstOrDefaultAsync(v => v.VideoId == command.VideoId && v.AccUserBizDomainId == command.AccUserBizDomainId);
+                        getLastWatchedVideo!.RecentScore = currentStepConstValue;
+                    }
+
+                    else
+                    {
+                        var getLastWatchedVideo = await _didarDanContext.AccUserBizDomainVideos.FirstOrDefaultAsync(v => v.VideoId == command.VideoId && v.AccUserBizDomainId == command.AccUserBizDomainId);
+                        getLastWatchedVideo!.RecentScore = baseScore;
+                    }
+                }
+
                 await _didarDanContext.SaveChangesAsync();
             }
         }
@@ -139,9 +166,18 @@ namespace Infrastructure.Services
                 var currentStepCode = await _didarDanContext.Steps.Where(s => s.Id == videoStepId).Select(v => v.Code).FirstOrDefaultAsync();
                 var userRequestedStepCode = await _didarDanContext.Steps.Where(s => s.Id == stepId).Select(v => v.Code).FirstOrDefaultAsync();
 
-                if (userRequestedStepCode > currentStepCode)
+                var currntStepVideoIds = await _didarDanContext.Videos.Where(v => v.StepId == videoStepId).Select(v => v.Id).ToListAsync();
+                var isUserWatchedAllCurrentStapVideos = await _didarDanContext.AccUserBizDomainVideos.AnyAsync(a =>
+                a.AccUserBizDomainId == accUserBizDomainId && currntStepVideoIds.Contains(a.VideoId));
+
+                if (!isUserWatchedAllCurrentStapVideos)
                 {
                     throw new Exception($"شما تنها امکان دسترسی به ویدیو های دان {currentStepCode} و ما قبل از آن را دارید");
+                }
+
+                if (currentStepCode != userRequestedStepCode - 1)
+                {
+                    throw new Exception($"شما تنها امکان دسترسی به ویدیو های دان {currentStepCode + 1} و ما قبل از آن را دارید");
                 }
             }
 
