@@ -175,7 +175,7 @@ namespace Infrastructure.Services
                     throw new Exception($"شما تنها امکان دسترسی به ویدیو های دان {currentStepCode} و ما قبل از آن را دارید");
                 }
 
-                if (currentStepCode != userRequestedStepCode - 1)
+                if (isUserWatchedAllCurrentStapVideos && currentStepCode != userRequestedStepCode - 1)
                 {
                     throw new Exception($"شما تنها امکان دسترسی به ویدیو های دان {currentStepCode + 1} و ما قبل از آن را دارید");
                 }
