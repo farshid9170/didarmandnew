@@ -25,9 +25,11 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.DidarDan.AccUserBizDomainVideo", b =>
                 {
-                    b.Property<Guid>("VideoId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<Guid>("AccUserBizDomainId")
                         .HasColumnType("uniqueidentifier");
@@ -38,7 +40,10 @@ namespace Infrastructure.Migrations
                     b.Property<double>("RecentScore")
                         .HasColumnType("float");
 
-                    b.HasKey("VideoId");
+                    b.Property<Guid>("VideoId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
 
                     b.ToTable("AccUserBizDomainVideos", "DidarDan");
                 });

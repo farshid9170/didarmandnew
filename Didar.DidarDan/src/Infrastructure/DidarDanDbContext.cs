@@ -14,10 +14,6 @@ namespace Infrastructure
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.HasDefaultSchema("DidarDan");
-            modelBuilder.Entity<AccUserBizDomainVideo>(v =>
-            {
-                v.HasKey(v => v.VideoId);
-            });
         }
     }
 }

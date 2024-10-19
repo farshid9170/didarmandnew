@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore.Migrations;
+﻿using System;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
@@ -18,13 +19,16 @@ namespace Infrastructure.Migrations
                 schema: "DidarDan",
                 columns: table => new
                 {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
                     VideoId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     AccUserBizDomainId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    RecentScore = table.Column<double>(type: "float", nullable: false),
                     CreateDateTime = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_AccUserBizDomainVideos", x => x.VideoId);
+                    table.PrimaryKey("PK_AccUserBizDomainVideos", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -51,6 +55,7 @@ namespace Infrastructure.Migrations
                     StepId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Title = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Url = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     IsVisable = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>

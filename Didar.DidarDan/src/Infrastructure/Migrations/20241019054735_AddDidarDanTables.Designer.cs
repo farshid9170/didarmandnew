@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Infrastructure.Migrations
 {
     [DbContext(typeof(DidarDanDbContext))]
-    [Migration("20240821090518_AddNewColumnToAccUserBizDomainVideo")]
-    partial class AddNewColumnToAccUserBizDomainVideo
+    [Migration("20241019054735_AddDidarDanTables")]
+    partial class AddDidarDanTables
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -28,9 +28,11 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.DidarDan.AccUserBizDomainVideo", b =>
                 {
-                    b.Property<Guid>("VideoId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<Guid>("AccUserBizDomainId")
                         .HasColumnType("uniqueidentifier");
@@ -41,7 +43,10 @@ namespace Infrastructure.Migrations
                     b.Property<double>("RecentScore")
                         .HasColumnType("float");
 
-                    b.HasKey("VideoId");
+                    b.Property<Guid>("VideoId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
 
                     b.ToTable("AccUserBizDomainVideos", "DidarDan");
                 });
@@ -72,6 +77,9 @@ namespace Infrastructure.Migrations
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsVisable")
                         .HasColumnType("bit");
