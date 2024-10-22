@@ -183,7 +183,9 @@ namespace Infrastructure.Services
 
 
             var videos = await _didarDanContext.Videos.Where(video => video.StepId == stepId && video.IsVisable == true).ToListAsync();
-            var watchedVideos = _didarDanContext.AccUserBizDomainVideos.Select(v => v.VideoId).Intersect(videos.Select(v => v.Id)).ToList();
+            var watchedVideos = _didarDanContext.AccUserBizDomainVideos
+                                                .Where(v => v.AccUserBizDomainId == accUserBizDomainId)
+                                                .Select(v => v.VideoId).Intersect(videos.Select(v => v.Id)).ToList();
             foreach (var item in videos)
             {
                 var video = new VideoDto
