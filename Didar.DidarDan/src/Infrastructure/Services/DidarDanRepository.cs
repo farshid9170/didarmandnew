@@ -115,7 +115,7 @@ namespace Infrastructure.Services
                 }
 
                 var currntStepVideoIds = await _didarDanContext.Videos.Where(v => v.StepId == videoStepId).Select(v => v.Id).ToListAsync();
-                var isUserWatchedAllCurrentStapVideos = await _didarDanContext.AccUserBizDomainVideos.AnyAsync(a =>
+                var isUserWatchedAllCurrentStapVideos = await _didarDanContext.AccUserBizDomainVideos.AllAsync(a =>
                 a.AccUserBizDomainId == accUserBizDomainId && currntStepVideoIds.Contains(a.VideoId));
 
                 if (isUserWatchedAllCurrentStapVideos)
