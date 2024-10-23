@@ -194,6 +194,7 @@ namespace Infrastructure.Services
                     Title = item.Title,
                     IsPlayed = IsVideoPlayed(item.Id, watchedVideos),
                     Url = item.Url,
+                    Thumbnail = item.Thumbnail,
                     Description = item.Description
                 };
 

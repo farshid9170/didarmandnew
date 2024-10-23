@@ -84,6 +84,10 @@ namespace Infrastructure.Migrations
                     b.Property<Guid>("StepId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("Thumbnail")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
