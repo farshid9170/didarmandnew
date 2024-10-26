@@ -163,35 +163,6 @@ namespace Infrastructure.Services
                 throw new Exception("دان معتبر نمیباشد.");
             }
 
-            var lastWatchedVideoId = await _didarDanContext.AccUserBizDomainVideos
-                                                             .Where(a => a.AccUserBizDomainId == accUserBizDomainId)
-                                                             .OrderByDescending(a => a.CreateDateTime)
-                                                             .Select(a => a.VideoId)
-                                                             .FirstOrDefaultAsync();
-
-            if (lastWatchedVideoId != Guid.Empty)
-            {
-                var videoStepId = await _didarDanContext.Videos.Where(v => v.Id == lastWatchedVideoId).Select(v => v.StepId).FirstOrDefaultAsync();
-                var currentStepCode = await _didarDanContext.Steps.Where(s => s.Id == videoStepId).Select(v => v.Code).FirstOrDefaultAsync();
-                var userRequestedStepCode = await _didarDanContext.Steps.Where(s => s.Id == stepId).Select(v => v.Code).FirstOrDefaultAsync();
-
-                var currntStepVideoIds = await _didarDanContext.Videos.Where(v => v.StepId == videoStepId).Select(v => v.Id).ToListAsync();
-                var allWatchedVideos = await _didarDanContext.AccUserBizDomainVideos.Where(a => a.AccUserBizDomainId == accUserBizDomainId).Select(v => v.VideoId).ToListAsync();
-
-                var isUserWatchedAllCurrentStapVideos = allWatchedVideos.All(videoIds => currntStepVideoIds.Contains(videoIds));
-
-                if (!isUserWatchedAllCurrentStapVideos)
-                {
-                    throw new Exception($"شما تنها امکان دسترسی به ویدیو های دان {currentStepCode} و ما قبل از آن را دارید");
-                }
-
-                if (isUserWatchedAllCurrentStapVideos && currentStepCode + 1 < userRequestedStepCode)
-                {
-                    throw new Exception($"شما تنها امکان دسترسی به ویدیو های دان {currentStepCode + 1} و ما قبل از آن را دارید");
-                }
-            }
-
-
             var videos = await _didarDanContext.Videos.Where(video => video.StepId == stepId && video.IsVisable == true).ToListAsync();
             var watchedVideos = _didarDanContext.AccUserBizDomainVideos
                                                 .Where(v => v.AccUserBizDomainId == accUserBizDomainId)
