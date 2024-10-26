@@ -95,19 +95,22 @@ namespace Infrastructure.Services
         {
             //todo: can validate user id
             var userSteps = new Dictionary<Guid, int>();
-            var lastWatchedVideoId = await _didarDanContext.AccUserBizDomainVideos.Where(a => a.AccUserBizDomainId == accUserBizDomainId)
+            var userWatchedVideoIds = await _didarDanContext.AccUserBizDomainVideos.Where(a => a.AccUserBizDomainId == accUserBizDomainId)
                                                                        .OrderByDescending(a => a.CreateDateTime)
                                                                        .Select(a => a.VideoId)
-                                                                       .FirstOrDefaultAsync();
-            if (lastWatchedVideoId != Guid.Empty)
+                                                                       .ToListAsync();
+
+            var allSteps = await _didarDanContext.Steps.ToListAsync();
+
+            if (userWatchedVideoIds.FirstOrDefault() != Guid.Empty)
             {
-                var videoStepId = await _didarDanContext.Videos.Where(v => v.Id == lastWatchedVideoId).Select(v => v.StepId).FirstOrDefaultAsync();
-                var currentStepCode = await _didarDanContext.Steps.Where(s => s.Id == videoStepId).Select(s => s.Code).FirstOrDefaultAsync();
-                var userValidSteps = await _didarDanContext.Steps.Where(s => s.Code <= currentStepCode).Select(s => new
+                var videoStepId = await _didarDanContext.Videos.Where(v => v.Id == userWatchedVideoIds.FirstOrDefault()).Select(v => v.StepId).FirstOrDefaultAsync();
+                var currentStepCode = allSteps.Where(s => s.Id == videoStepId).Select(s => s.Code).FirstOrDefault();
+                var userValidSteps = allSteps.Where(s => s.Code <= currentStepCode).Select(s => new
                 {
                     s.Id,
                     s.Code,
-                }).ToListAsync();
+                }).ToList();
 
                 foreach (var item in userValidSteps)
                 {
@@ -115,8 +118,7 @@ namespace Infrastructure.Services
                 }
 
                 var currntStepVideoIds = await _didarDanContext.Videos.Where(v => v.StepId == videoStepId).Select(v => v.Id).ToListAsync();
-                var isUserWatchedAllCurrentStapVideos = await _didarDanContext.AccUserBizDomainVideos.AllAsync(a =>
-                a.AccUserBizDomainId == accUserBizDomainId && currntStepVideoIds.Contains(a.VideoId));
+                var isUserWatchedAllCurrentStapVideos = userWatchedVideoIds.All(videoIds => currntStepVideoIds.Contains(videoIds));
 
                 if (isUserWatchedAllCurrentStapVideos)
                 {
@@ -124,11 +126,11 @@ namespace Infrastructure.Services
                     if (currentStepCode != lastStep)
                     {
                         currentStepCode++;
-                        var userNextStep = await _didarDanContext.Steps.Where(s => s.Code == currentStepCode).Select(s => new
+                        var userNextStep = allSteps.Where(s => s.Code == currentStepCode).Select(s => new
                         {
                             s.Id,
                             s.Code,
-                        }).FirstOrDefaultAsync();
+                        }).FirstOrDefault();
 
                         userSteps.Add(userNextStep!.Id, userNextStep.Code);
                     }
@@ -140,7 +142,7 @@ namespace Infrastructure.Services
             else
             {
                 var firstStepCode = 1;
-                return await _didarDanContext.Steps.Where(s => s.Code == firstStepCode).ToDictionaryAsync(v => v.Id, v => v.Code);
+                return allSteps.Where(s => s.Code == firstStepCode).ToDictionary(v => v.Id, v => v.Code);
             }
         }
 
