@@ -23,16 +23,19 @@ namespace Infrastructure.Services
         public async Task AddVideoAsWatchedVideoAsync(AddVideoAsWatchedVideoCommand command)
         {
             //todo: refactor for sure required
-            var IsWatched = await _didarDanContext.AccUserBizDomainVideos.AnyAsync(v => v.VideoId == command.VideoId && v.AccUserBizDomainId == command.AccUserBizDomainId);
+            var IsWatched = await _didarDanContext.AccUserBizDomainVideos.AnyAsync(v =>
+                                                                         v.VideoId == command.VideoId &&
+                                                                         v.AccUserBizDomainId == command.AccUserBizDomainId);
             var baseScore = 1;
             var userWithNoScore = 0;
 
             if (!IsWatched)
             {
-                var userRecentScore = await _didarDanContext.AccUserBizDomainVideos.Where(a => a.AccUserBizDomainId == command.AccUserBizDomainId)
-                                                           .OrderByDescending(a => a.CreateDateTime)
-                                                           .Select(a => a.RecentScore)
-                                                           .FirstOrDefaultAsync();
+                var userRecentScore = await _didarDanContext.AccUserBizDomainVideos.Where(a =>
+                                                             a.AccUserBizDomainId == command.AccUserBizDomainId)
+                                                            .OrderByDescending(a => a.CreateDateTime)
+                                                            .Select(a => a.RecentScore)
+                                                            .FirstOrDefaultAsync();
 
                 var accUserBizDomainVideo = new Domain.DidarDan.AccUserBizDomainVideo
                 {
@@ -49,8 +52,9 @@ namespace Infrastructure.Services
                 {
                     var currentStepId = await _didarDanContext.Videos.Where(v => v.Id == command.VideoId).Select(v => v.StepId).FirstOrDefaultAsync();
                     var allCurrentStepVideoIds = await _didarDanContext.Videos.Where(v => v.StepId == currentStepId).Select(v => v.Id).ToListAsync();
-                    var isUserWatchAllVideosOfCurrentStep = await _didarDanContext.AccUserBizDomainVideos.AnyAsync(v =>
-                    allCurrentStepVideoIds.Contains(v.VideoId) && v.AccUserBizDomainId == command.AccUserBizDomainId);
+                    var allWatchedVideos = await _didarDanContext.AccUserBizDomainVideos.Where(v => v.AccUserBizDomainId == command.AccUserBizDomainId).ToListAsync();
+
+                    var isUserWatchAllVideosOfCurrentStep = allCurrentStepVideoIds.All(videoIds => allWatchedVideos.Select(a => a.VideoId).Contains(videoIds));
 
                     if (isUserWatchAllVideosOfCurrentStep)
                     {
@@ -70,8 +74,9 @@ namespace Infrastructure.Services
                 {
                     var currentStepId = await _didarDanContext.Videos.Where(v => v.Id == command.VideoId).Select(v => v.StepId).FirstOrDefaultAsync();
                     var allCurrentStepVideoIds = await _didarDanContext.Videos.Where(v => v.StepId == currentStepId).Select(v => v.Id).ToListAsync();
-                    var isUserWatchAllVideosOfCurrentStep = await _didarDanContext.AccUserBizDomainVideos.AnyAsync(v =>
-                    allCurrentStepVideoIds.Contains(v.VideoId) && v.AccUserBizDomainId == command.AccUserBizDomainId);
+                    var allWatchedVideos = await _didarDanContext.AccUserBizDomainVideos.Where(v => v.AccUserBizDomainId == command.AccUserBizDomainId).ToListAsync();
+
+                    var isUserWatchAllVideosOfCurrentStep = allCurrentStepVideoIds.All(videoIds => allWatchedVideos.Select(a => a.VideoId).Contains(videoIds));
 
                     if (isUserWatchAllVideosOfCurrentStep)
                     {
@@ -82,7 +87,9 @@ namespace Infrastructure.Services
 
                     else
                     {
-                        var getLastWatchedVideo = await _didarDanContext.AccUserBizDomainVideos.FirstOrDefaultAsync(v => v.VideoId == command.VideoId && v.AccUserBizDomainId == command.AccUserBizDomainId);
+                        var getLastWatchedVideo = await _didarDanContext.AccUserBizDomainVideos.FirstOrDefaultAsync(v =>
+                        v.VideoId == command.VideoId && v.AccUserBizDomainId == command.AccUserBizDomainId);
+
                         getLastWatchedVideo!.RecentScore = baseScore;
                     }
                 }
@@ -118,7 +125,7 @@ namespace Infrastructure.Services
                 }
 
                 var currntStepVideoIds = await _didarDanContext.Videos.Where(v => v.StepId == videoStepId).Select(v => v.Id).ToListAsync();
-                var isUserWatchedAllCurrentStapVideos = userWatchedVideoIds.All(videoIds => currntStepVideoIds.Contains(videoIds));
+                var isUserWatchedAllCurrentStapVideos = currntStepVideoIds.All(videoIds => userWatchedVideoIds.Contains(videoIds));
 
                 if (isUserWatchedAllCurrentStapVideos)
                 {
@@ -169,8 +176,9 @@ namespace Infrastructure.Services
                 var userRequestedStepCode = await _didarDanContext.Steps.Where(s => s.Id == stepId).Select(v => v.Code).FirstOrDefaultAsync();
 
                 var currntStepVideoIds = await _didarDanContext.Videos.Where(v => v.StepId == videoStepId).Select(v => v.Id).ToListAsync();
-                var isUserWatchedAllCurrentStapVideos = await _didarDanContext.AccUserBizDomainVideos.AnyAsync(a =>
-                a.AccUserBizDomainId == accUserBizDomainId && currntStepVideoIds.Contains(a.VideoId));
+                var allWatchedVideos = await _didarDanContext.AccUserBizDomainVideos.Where(a => a.AccUserBizDomainId == accUserBizDomainId).Select(v => v.VideoId).ToListAsync();
+
+                var isUserWatchedAllCurrentStapVideos = allWatchedVideos.All(videoIds => currntStepVideoIds.Contains(videoIds));
 
                 if (!isUserWatchedAllCurrentStapVideos)
                 {
