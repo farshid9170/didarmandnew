@@ -163,7 +163,11 @@ namespace Infrastructure.Services
                 throw new Exception("دان معتبر نمیباشد.");
             }
 
-            var videos = await _didarDanContext.Videos.Where(video => video.StepId == stepId && video.IsVisable == true).ToListAsync();
+            var videos = await _didarDanContext.Videos.Where(video =>
+                                                            video.StepId == stepId &&
+                                                            video.IsVisable == true)
+                                                      .OrderBy(video => video.Code)
+                                                      .ToListAsync();
             var watchedVideos = _didarDanContext.AccUserBizDomainVideos
                                                 .Where(v => v.AccUserBizDomainId == accUserBizDomainId)
                                                 .Select(v => v.VideoId).Intersect(videos.Select(v => v.Id)).ToList();
