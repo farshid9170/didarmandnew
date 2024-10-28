@@ -166,7 +166,7 @@ namespace Infrastructure.Services
             var videos = await _didarDanContext.Videos.Where(video =>
                                                             video.StepId == stepId &&
                                                             video.IsVisable == true)
-                                                      .OrderBy(video => video.Code)
+                                                      .OrderBy(video => video.OrderNumber)
                                                       .ToListAsync();
             var watchedVideos = _didarDanContext.AccUserBizDomainVideos
                                                 .Where(v => v.AccUserBizDomainId == accUserBizDomainId)

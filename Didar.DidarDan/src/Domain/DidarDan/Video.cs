@@ -9,6 +9,6 @@
         public string? Description { get; set; }
         public string Thumbnail { get; set; }
         public bool IsVisable { get; set; }
-        public int Code { get; set; }
+        public int OrderNumber { get; set; }
     }
 }

@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Infrastructure.Migrations
 {
     [DbContext(typeof(DidarDanDbContext))]
-    [Migration("20241028100237_AddCodeColumnToVideoTable")]
-    partial class AddCodeColumnToVideoTable
+    [Migration("20241028101854_RenameCodeColumnToOrderNumberColumnInVideoTable")]
+    partial class RenameCodeColumnToOrderNumberColumnInVideoTable
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -78,14 +78,14 @@ namespace Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("Code")
-                        .HasColumnType("int");
-
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsVisable")
                         .HasColumnType("bit");
+
+                    b.Property<int>("OrderNumber")
+                        .HasColumnType("int");
 
                     b.Property<Guid>("StepId")
                         .HasColumnType("uniqueidentifier");

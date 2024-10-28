@@ -5,13 +5,13 @@
 namespace Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class AddCodeColumnToVideoTable : Migration
+    public partial class RenameCodeColumnToOrderNumberColumnInVideoTable : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AddColumn<int>(
-                name: "Code",
+                name: "OrderNumber",
                 schema: "DidarDan",
                 table: "Videos",
                 type: "int",
@@ -23,7 +23,7 @@ namespace Infrastructure.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropColumn(
-                name: "Code",
+                name: "OrderNumber",
                 schema: "DidarDan",
                 table: "Videos");
         }
