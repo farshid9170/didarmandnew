@@ -503,14 +503,24 @@
     "OrderNumber": "6"
   },
   {
+    "Id": "9E83D9D1-BEAC-4B99-9994-6A872133F2FC",
+    "StepId": "0B3696EF-21FF-4E41-AC5B-B3E8027F9971",
+    "Title": "هنر نهایی‌سازی: فروش را به پایان برسانید!",
+    "Url": "https://B2n.ir/f04781",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/lXR3pRPmeq/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "7"
+  },
+  {
     "Id": "AFE8CEDE-B3D9-4DE3-9082-55D4D226953D",
     "StepId": "0B3696EF-21FF-4E41-AC5B-B3E8027F9971",
     "Title": "قدرت روانشناسی در فروش: درک و جذب مشتری",
     "Url": "https://B2n.ir/b15307",
     "Description": "V1",
-    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/lXR3pRPmeq/thumbnail.jpg",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/0PZa6RaBlm/thumbnail.jpg",
     "IsVisable": true,
-    "OrderNumber": "7"
+    "OrderNumber": "8"
   },
   {
     "Id": "0FEB74E0-97B2-4AE3-BCB4-762E491D246D",
@@ -520,7 +530,7 @@
     "Description": "V1",
     "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/bpxwK3wjAQ/thumbnail.jpg",
     "IsVisable": true,
-    "OrderNumber": "8"
+    "OrderNumber": "9"
   },
   {
     "Id": "9ADE76C1-9226-4827-B0C4-37D9C5C171B8",
@@ -530,7 +540,7 @@
     "Description": "V1",
     "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/VrNPWkPxv6/thumbnail.jpg",
     "IsVisable": true,
-    "OrderNumber": "9"
+    "OrderNumber": "10"
   },
   {
     "Id": "658C7AA7-7CBE-4FA7-AF19-B56C3DF03ACB",
@@ -540,7 +550,7 @@
     "Description": "V1",
     "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/aexvboAKl6/thumbnail.jpg",
     "IsVisable": true,
-    "OrderNumber": "10"
+    "OrderNumber": "11"
   },
   {
     "Id": "67C41E95-8239-4178-AABA-EA1A7C5EC34B",
@@ -550,7 +560,7 @@
     "Description": "V1",
     "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/bdygz5N96A/thumbnail.jpg",
     "IsVisable": true,
-    "OrderNumber": "11"
+    "OrderNumber": "12"
   },
   {
     "Id": "D902454B-4CC6-4EE4-A9CB-AFB63297A25F",
@@ -560,7 +570,7 @@
     "Description": "V1",
     "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/zjNYW84x5e/thumbnail.jpg",
     "IsVisable": true,
-    "OrderNumber": "12"
+    "OrderNumber": "13"
   },
   {
     "Id": "85F91F7B-3F50-40F6-9EDC-ED2D105A1A45",
@@ -570,7 +580,7 @@
     "Description": "V1",
     "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/kVq4xoRLgD/thumbnail.jpg",
     "IsVisable": true,
-    "OrderNumber": "13"
+    "OrderNumber": "14"
   },
   {
     "Id": "4F5A28C5-1AA4-47B9-9442-8B09BE51ACCC",
@@ -580,7 +590,7 @@
     "Description": "V1",
     "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/awXY8NK3BQ/thumbnail.jpg",
     "IsVisable": true,
-    "OrderNumber": "14"
+    "OrderNumber": "15"
   },
   {
     "Id": "D737D1E1-490B-4D1F-8C6D-1AB175003043",
@@ -590,6 +600,6 @@
     "Description": "V1",
     "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/Ryqv7ov5pb/thumbnail.jpg",
     "IsVisable": true,
-    "OrderNumber": "15"
+    "OrderNumber": "16"
   }
 ]
