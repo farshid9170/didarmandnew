@@ -22,24 +22,23 @@ public class UserDetailQueryHandler : IRequestHandler<UserDetailQuery, GetUserDe
     {
         const string getUserDetailAndRateSql =
             @"SELECT CONCAT(PRMUser.FirstName, ' ', PRMUser.LastName) AS FullName,
-       COALESCE(Sum(videos.Rate * COALESCE(didarDan.RecentScore, 1)), 0) AS TotalRate,
-       PictureFileName
-FROM   [DidarMand].[Videos] videos
-       JOIN [DidarMand].[accUserBizDomainVideo] accDomainVideo
+       COALESCE(SUM(videos.Rate * COALESCE(didarDan.RecentScore, 1)), 0) AS TotalRate,
+       PRMUser.PictureFileName
+FROM   PRMUser
+       LEFT JOIN accUserBizDomain
+         ON PRMUser.CommonUserId = accUserBizDomain.UserId
+       LEFT JOIN [DidarMand].[accUserBizDomainVideo] accDomainVideo
+         ON accUserBizDomain.Id = accDomainVideo.accUserBizDomainId
+       LEFT JOIN [DidarMand].[Videos] videos
          ON videos.Id = accDomainVideo.VideoId
-       JOIN accUserBizDomain
-         ON accDomainVideo.accUserBizDomainId = accUserBizDomain.Id
-       JOIN PRMUser
-         ON accUserBizDomain.UserId = PRMUser.CommonUserId
-       LEFT JOIN (select accUserBizDomainId,
-                         Max(RecentScore) RecentScore
-                  from   DidarDan.AccUserBizDomainVideos
-                  group  by AccUserBizDomainVideos.accUserBizDomainId) as
-                 didarDan
-              on didarDan.AccUserBizDomainId = UserId
-WHERE  accUserBizDomain.UserId = @UserId
+       LEFT JOIN (SELECT accUserBizDomainId,
+                         MAX(RecentScore) AS RecentScore
+                  FROM   DidarDan.AccUserBizDomainVideos
+                  GROUP  BY AccUserBizDomainVideos.accUserBizDomainId) AS didarDan
+         ON didarDan.AccUserBizDomainId = accUserBizDomain.Id
+WHERE  PRMUser.CommonUserId = @UserId
 GROUP  BY CONCAT(PRMUser.FirstName, ' ', PRMUser.LastName),
-          PictureFileName;";
+          PRMUser.PictureFileName;";
 
         const string getUserNotFoundDetailAndRateSql =
             "SELECT CONCAT(PRMUser.FirstName, ' ', PRMUser.LastName) AS FullName,TotalRate =0,PictureFileName FROM  PRMUser  WHERE PRMUser.CommonUserId= @UserId;";
