@@ -18,30 +18,31 @@ public class UserDetailQueryHandler : IRequestHandler<UserDetailQuery, GetUserDe
     }
 
     public async Task<GetUserDetailDto> Handle(UserDetailQuery request,
-        CancellationToken cancellationToken)
+     CancellationToken cancellationToken)
     {
         const string getUserDetailAndRateSql =
-            @"SELECT CONCAT(PRMUser.FirstName, ' ', PRMUser.LastName) AS FullName,
-       COALESCE(SUM(videos.Rate * COALESCE(didarDan.RecentScore, 1)), 0) AS TotalRate,
-       PRMUser.PictureFileName
-FROM   PRMUser
-       LEFT JOIN accUserBizDomain
-         ON PRMUser.CommonUserId = accUserBizDomain.UserId
-       LEFT JOIN [DidarMand].[accUserBizDomainVideo] accDomainVideo
-         ON accUserBizDomain.Id = accDomainVideo.accUserBizDomainId
-       LEFT JOIN [DidarMand].[Videos] videos
+                      @"SELECT CONCAT(PRMUser.FirstName, ' ', PRMUser.LastName) AS FullName,
+       COALESCE(Sum(videos.Rate * COALESCE(didarDan.RecentScore, 1)), 0) AS TotalRate,
+       PictureFileName
+FROM   [DidarMand].[Videos] videos
+       JOIN [DidarMand].[accUserBizDomainVideo] accDomainVideo
          ON videos.Id = accDomainVideo.VideoId
-       LEFT JOIN (SELECT accUserBizDomainId,
-                         MAX(RecentScore) AS RecentScore
-                  FROM   DidarDan.AccUserBizDomainVideos
-                  GROUP  BY AccUserBizDomainVideos.accUserBizDomainId) AS didarDan
-         ON didarDan.AccUserBizDomainId = accUserBizDomain.Id
-WHERE  PRMUser.CommonUserId = @UserId
+       JOIN accUserBizDomain
+         ON accDomainVideo.accUserBizDomainId = accUserBizDomain.Id
+       JOIN PRMUser
+         ON accUserBizDomain.UserId = PRMUser.CommonUserId
+       LEFT JOIN (select accUserBizDomainId,
+                         Max(RecentScore) RecentScore
+                  from   DidarDan.AccUserBizDomainVideos
+                  group  by AccUserBizDomainVideos.accUserBizDomainId) as
+                 didarDan
+              on didarDan.AccUserBizDomainId = UserId
+WHERE  accUserBizDomain.UserId = @UserId
 GROUP  BY CONCAT(PRMUser.FirstName, ' ', PRMUser.LastName),
-          PRMUser.PictureFileName;";
+          PictureFileName;";
 
-        const string getUserNotFoundDetailAndRateSql =
-            "SELECT CONCAT(PRMUser.FirstName, ' ', PRMUser.LastName) AS FullName,TotalRate =0,PictureFileName FROM  PRMUser  WHERE PRMUser.CommonUserId= @UserId;";
+        const string getUserDetailWithoutRank =
+            "SELECT CONCAT(PRMUser.FirstName, ' ', PRMUser.LastName) AS FullName, PictureFileName FROM  PRMUser  WHERE PRMUser.CommonUserId= @UserId;";
 
         const string baseGetUserTenantRateSql =
             @"SELECT CONCAT(PRMUser.FirstName, ' ', PRMUser.LastName) AS FullName,
@@ -96,43 +97,19 @@ SELECT Rank
 FROM   UserRates
 WHERE  UserId = @UserId;";
 
-        const string getUserNotFoundGlobalRateSql =
-            @"WITH UserRates
-     AS (SELECT accUserBizDomain.UserId,
-                Dense_Rank()
-                  OVER (
-                    ORDER BY COALESCE(Sum(videos.Rate * COALESCE(didarDan.RecentScore, 1
-                  )), 0
-                  )
-                  DESC ) AS Rank
-         FROM   [DidarMand].[Videos] videos
-                JOIN [DidarMand].[accUserBizDomainVideo] accDomainVideo
-                  ON videos.Id = accDomainVideo.VideoId
-                JOIN accUserBizDomain
-                  ON accDomainVideo.accUserBizDomainId = accUserBizDomain.Id
-				LEFT JOIN (select accUserBizDomainId,
-                                  Max(RecentScore) RecentScore
-                           from   DidarDan.AccUserBizDomainVideos
-                           group  by AccUserBizDomainVideos.accUserBizDomainId)
-                          as
-                          didarDan
-                       on didarDan.AccUserBizDomainId = UserId
-         GROUP  BY accUserBizDomain.UserId)
-SELECT Rank
-FROM   UserRates;";
-
         var sql = string.Concat(getUserDetailAndRateSql, baseGetUserTenantRateSql, getUserGlobalRateSql);
-        var sqlNotFound = string.Concat(getUserNotFoundDetailAndRateSql,
-            getUserNotFoundGlobalRateSql);
+
         await using var multi = await _connection.QueryMultipleAsync(sql, request);
         var getUserDetailAndRate = (await multi.ReadFirstOrDefaultAsync<UserDbDto>());
 
         var zeroRate = 0;
         if (getUserDetailAndRate == null || getUserDetailAndRate.TotalRate == zeroRate)
         {
+            await using var getUserInfo = await _connection.QueryMultipleAsync(getUserDetailWithoutRank, request);
+            var userInfo = (await getUserInfo.ReadFirstOrDefaultAsync<UserWithoutRankDto>());
             await _connection.CloseAsync();
-            return new GetUserDetailDto(getUserDetailAndRate?.FullName ?? "", zeroRate,
-            getUserDetailAndRate?.PictureFileName ?? "", zeroRate, zeroRate);
+            return new GetUserDetailDto(userInfo?.FullName ?? "", zeroRate,
+            userInfo?.PictureFileName ?? "", zeroRate, zeroRate);
         }
 
         else
