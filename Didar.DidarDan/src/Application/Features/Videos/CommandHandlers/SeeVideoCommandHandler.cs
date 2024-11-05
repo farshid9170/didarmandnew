@@ -30,14 +30,14 @@ public class SeeVideoCommandHandler : IRequestHandler<SeeVideoCommand>
             "select * from [DidarMand].[accUserBizDomainVideo] where VideoId=@VideoId and accUserBizDomainId IN  @accUserBizDomainIds ";
         var getIdAccUserBizDomain = await _connection.QueryAsync<Guid>(getIdAccUserBizDomainSql,
             request);
-        
-        
+
+
         var rowsSeenVideo = await _connection.QueryFirstOrDefaultAsync(checkUserSeenVideo,
-            new SeeVideoParamInTenantDbDto(request.VideoId,  getIdAccUserBizDomain));
+            new SeeVideoParamInTenantDbDto(request.VideoId, getIdAccUserBizDomain));
         if (rowsSeenVideo != null)
             return;
         var rowsAffected = await _connection.ExecuteAsync(sql,
-            new SeeVideoParamDbDto(request.VideoId, accUserBizDomainId.Id,DateTime.Now));
+            new SeeVideoParamDbDto(request.VideoId, accUserBizDomainId.Id, DateTime.Now));
         await _connection.CloseAsync();
         if (rowsAffected < 1)
             throw new AppException("Can`t Insert");

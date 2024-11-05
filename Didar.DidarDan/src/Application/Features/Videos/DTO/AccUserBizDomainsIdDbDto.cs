@@ -1,3 +1,3 @@
 namespace Application.Features.Videos.DTO;
 
-public record  AccUserBizDomainsIdDbDto(Guid Id);
+public record AccUserBizDomainsIdDbDto(Guid Id);

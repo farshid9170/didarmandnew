@@ -3,4 +3,4 @@ using MediatR;
 
 namespace Application.Features.Videos.Commands;
 
-public record AddVideoCommand(string URL,int Rate,string Thumbnail,string Title,string Description): IRequest<VideoDto>;
+public record AddVideoCommand(string URL, int Rate, string Thumbnail, string Title, string Description) : IRequest<VideoDto>;

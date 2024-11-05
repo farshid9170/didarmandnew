@@ -14,7 +14,7 @@ public class AddVideoCommandHandler : IRequestHandler<AddVideoCommand, VideoDto>
 
     public AddVideoCommandHandler(IConfiguration configuration)
     {
-        _connection= new SqlConnection(configuration.GetConnectionString("Didar"));
+        _connection = new SqlConnection(configuration.GetConnectionString("Didar"));
     }
 
     public async Task<VideoDto> Handle(AddVideoCommand request, CancellationToken cancellationToken)
