@@ -1,5 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
     <ItemGroup>
-        <PackageReference Include="Didar.Common"/>
+        <PackageReference Include="Didar.Common" />
     </ItemGroup>
 </Project>

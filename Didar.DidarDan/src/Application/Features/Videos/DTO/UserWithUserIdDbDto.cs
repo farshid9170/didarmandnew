@@ -2,7 +2,7 @@
 
 public class UserWithUserIdDbDto
 {
-    public UserWithUserIdDbDto(string FullName,int UserRate,string PictureFileName,Guid UserId,Guid BizDomainId)
+    public UserWithUserIdDbDto(string FullName, double UserRate, string PictureFileName, Guid UserId, Guid BizDomainId)
     {
         this.FullName = FullName;
         this.UserRate = UserRate;
@@ -12,7 +12,7 @@ public class UserWithUserIdDbDto
     }
 
     public string FullName { get; set; }
-    public int UserRate { get; set; }
+    public double UserRate { get; set; }
     public string PictureFileName { get; set; }
     public Guid UserId { get; set; }
     public Guid BizDomainId { get; set; }

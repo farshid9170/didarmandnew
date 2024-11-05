@@ -6,7 +6,8 @@ public class GetUserRateDbDto
     {
         Rank = rank;
     }
-    public long Rank  {
+    public long Rank
+    {
         get;
         set;
     }

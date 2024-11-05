@@ -1,3 +1,3 @@
 namespace Application.Features.Videos.DTO;
 
-public record UserDbDto(string FullName,int TotalRate,string PictureFileName);
+public record UserDbDto(string FullName, double TotalRate, string PictureFileName);

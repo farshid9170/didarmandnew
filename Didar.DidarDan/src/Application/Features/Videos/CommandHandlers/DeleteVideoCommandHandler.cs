@@ -12,7 +12,7 @@ public class DeleteVideoCommandHandler : IRequestHandler<DeleteVideoCommand>
     private readonly SqlConnection _connection;
     public DeleteVideoCommandHandler(IConfiguration configuration)
     {
-        _connection= new SqlConnection(configuration.GetConnectionString("Didar"));
+        _connection = new SqlConnection(configuration.GetConnectionString("Didar"));
 
     }
     public async Task Handle(DeleteVideoCommand request, CancellationToken cancellationToken)
