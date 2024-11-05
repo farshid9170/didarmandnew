@@ -8,12 +8,12 @@ using Microsoft.Extensions.Configuration;
 
 namespace Application.Features.Videos.CommandHandlers;
 
-public class UpdateVideoCommandHandler: IRequestHandler<UpdateVideoCommand, VideoDto>
+public class UpdateVideoCommandHandler : IRequestHandler<UpdateVideoCommand, VideoDto>
 {
     private readonly SqlConnection _connection;
     public UpdateVideoCommandHandler(IConfiguration configuration)
     {
-        _connection= new SqlConnection(configuration.GetConnectionString("Didar"));
+        _connection = new SqlConnection(configuration.GetConnectionString("Didar"));
 
     }
     public async Task<VideoDto> Handle(UpdateVideoCommand request, CancellationToken cancellationToken)

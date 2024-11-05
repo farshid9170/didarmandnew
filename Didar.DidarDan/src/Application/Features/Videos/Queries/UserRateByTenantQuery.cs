@@ -3,4 +3,4 @@ using MediatR;
 
 namespace Application.Features.Videos.Queries;
 
-public record UserRateByTenantQuery(Guid TenantId): IRequest<IReadOnlyList<GetUserRateByTenantDto>>;
+public record UserRateByTenantQuery(Guid TenantId) : IRequest<IReadOnlyList<GetUserRateByTenantDto>>;

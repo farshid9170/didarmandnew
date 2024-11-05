@@ -1,11 +1,10 @@
-using System.Collections.Immutable;
-using System.Data;
 using Application.Features.Videos.DTO;
 using Application.Features.Videos.Queries;
 using Dapper;
 using MediatR;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
+using System.Data;
 
 namespace Application.Features.Videos.QueryHandlers;
 
@@ -31,10 +30,10 @@ public class VideoQueryHandler : IRequestHandler<VideoQuery, IReadOnlyList<GetAl
             foreach (var videoResponseDbDto in item)
             {
                 if (result.All(m => m.Id != videoResponseDbDto.Id))
-                    result.Add(new GetAllVideoWithShowDto(videoResponseDbDto.Id, videoResponseDbDto.URL, videoResponseDbDto.Rate, videoResponseDbDto.Thumbnail, item.Any(m => m.UserId == request.UserId), videoResponseDbDto.Title, videoResponseDbDto.Description,videoResponseDbDto.IsPinned));
+                    result.Add(new GetAllVideoWithShowDto(videoResponseDbDto.Id, videoResponseDbDto.URL, videoResponseDbDto.Rate, videoResponseDbDto.Thumbnail, item.Any(m => m.UserId == request.UserId), videoResponseDbDto.Title, videoResponseDbDto.Description, videoResponseDbDto.IsPinned));
             }
 
         }
-        return result.OrderByDescending(q=>q.Id).ToList();
+        return result.OrderByDescending(q => q.Id).ToList();
     }
 }

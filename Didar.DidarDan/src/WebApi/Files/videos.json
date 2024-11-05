@@ -1,0 +1,605 @@
+[
+  // Dan 1
+  {
+    "Id": "BDDFF4E4-5685-467E-883C-D1E6E8384A8D",
+    "StepId": "87010A37-8059-4AB8-9718-88601C3BD0E5",
+    "Title": "مسیر دیدار دان شدن!",
+    "Url": "https://b2n.ir/h99739",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/kwGeQLWpnV/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "1"
+  },
+  {
+    "Id": "067FA55F-3D50-4279-800F-AA22272A09E2",
+    "StepId": "87010A37-8059-4AB8-9718-88601C3BD0E5",
+    "Title": "چطور یک فرصت جدید را پیگیری کنیم ؟",
+    "Url": "https://B2n.ir/e54992",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/jWpQBzQZ57/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "2"
+  },
+  {
+    "Id": "1A415A8C-FCFF-46C6-8789-C50CDD534D86",
+    "StepId": "87010A37-8059-4AB8-9718-88601C3BD0E5",
+    "Title": "پیگیری های روزانه ام رو چطور انجام بدم؟",
+    "Url": "https://B2n.ir/e65538",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/Dq03XEzXnN/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "3"
+  },
+  {
+    "Id": "CE89C2C9-5CBB-495E-AAB9-4F6016F6AEEF",
+    "StepId": "87010A37-8059-4AB8-9718-88601C3BD0E5",
+    "Title": "مشتری وقتی زنگ می زنم جواب نمی ده چیکار کنم؟",
+    "Url": "https://B2n.ir/u65747",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/ql7Q1VAjJB/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "4"
+  },
+  {
+    "Id": "A472815D-BA88-4F4E-A327-1F144308B209",
+    "StepId": "87010A37-8059-4AB8-9718-88601C3BD0E5",
+    "Title": "چطور با منشن کردن همکارمان را در جریان یک موضوع قرار دهیم؟",
+    "Url": "https://B2n.ir/x75612",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/aqo12N16eb/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "5"
+  },
+  {
+    "Id": "CDC3855D-5F11-460A-8F60-FE6199E059E2",
+    "StepId": "87010A37-8059-4AB8-9718-88601C3BD0E5",
+    "Title": "چطور یک معامله را موفق یا ناموفق کنم؟",
+    "Url": "https://B2n.ir/p05632",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/DJA9Bwe4Yv/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "6"
+  },
+  {
+    "Id": "DB83591C-AD2A-48FE-8BBA-FBB39C4B7E7B",
+    "StepId": "87010A37-8059-4AB8-9718-88601C3BD0E5",
+    "Title": "چطوری نحوه آشنایی یک مشتری را در دیدار ثبت کنیم ؟",
+    "Url": "https://B2n.ir/e05618",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/ekV3XD3ExM/thumbnail.jpeg",
+    "IsVisable": true,
+    "OrderNumber": "7"
+  },
+
+  // Dan 2
+  {
+    "Id": "D28E3E32-6C6D-4230-A24D-CB0FFD3E5542",
+    "StepId": "0B3E16CD-333C-4A3E-9AD4-B48254DD7E97",
+    "Title": "چطور اطلاعات مهم در مورد یک مشتری را مدیریت کنیم ؟",
+    "Url": "https://B2n.ir/s33524",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/vwWj7MGPDb/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "1"
+  },
+  {
+    "Id": "7269884B-FA36-41C6-904B-7CB1720B3287",
+    "StepId": "0B3E16CD-333C-4A3E-9AD4-B48254DD7E97",
+    "Title": "چطور برای یک مشتری یک معامله جدید ثبت کنیم؟",
+    "Url": "https://B2n.ir/w36051",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/kYNWlVZR28/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "2"
+  },
+  {
+    "Id": "925B4301-BCCC-4059-9BD6-FA14AAC6B851",
+    "StepId": "0B3E16CD-333C-4A3E-9AD4-B48254DD7E97",
+    "Title": "چطور مشتریانمان را گروه بندی کنیم؟",
+    "Url": "https://B2n.ir/n04434",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/2gAq2Jq9nX/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "3"
+  },
+  {
+    "Id": "9785B84F-D203-47E6-9E0B-20D82B82EC09",
+    "StepId": "0B3E16CD-333C-4A3E-9AD4-B48254DD7E97",
+    "Title": "چطور سن مشتری را در دیدار ثبت کنیم؟",
+    "Url": "https://B2n.ir/y57067",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/g7rbgQG5RB/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "4"
+  },
+  {
+    "Id": "224A0CD9-A63A-45D8-BDCC-40BEF4D721B3",
+    "StepId": "0B3E16CD-333C-4A3E-9AD4-B48254DD7E97",
+    "Title": "چطور وقتی مشتریان زنگ می زنند، اسم و مشخصاتشان را ببینم؟",
+    "Url": "https://B2n.ir/s05249",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/mjyLJbLxGz/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "5"
+  },
+  {
+    "Id": "A86D0917-02F4-49D3-A02B-B348DC868715",
+    "StepId": "0B3E16CD-333C-4A3E-9AD4-B48254DD7E97",
+    "Title": "چطور به مشتریان لینک پرداخت آنلاین بفرستیم؟",
+    "Url": "https://B2n.ir/d92746",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/zAq8V3rwmB/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "6"
+  },
+  {
+    "Id": "792966D8-5407-4558-8484-B8692A42DC19",
+    "StepId": "0B3E16CD-333C-4A3E-9AD4-B48254DD7E97",
+    "Title": "چطور در دیدار  فاکتور و پیش فاکتور صادر کنیم؟",
+    "Url": "https://B2n.ir/w94445",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/BkQjo3jvn1/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "7"
+  },
+
+  // Dan 3
+  {
+    "Id": "205A1EC6-2B38-43FC-9323-DD166A278194",
+    "StepId": "B0F2454B-B375-4D1B-8CAE-32CE77BAAE08",
+    "Title": "چطور از پیامک های آماده برای سرعت بخشیدن به ارتباط با مشتریان استفاده کنیم؟",
+    "Url": "https://B2n.ir/g11493",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/PRwr1yrynW/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "1"
+  },
+  {
+    "Id": "A27373CA-8C76-4A4C-9363-1FFFBB612509",
+    "StepId": "B0F2454B-B375-4D1B-8CAE-32CE77BAAE08",
+    "Title": "چطور پیامک گروهی شخصی سازی شده ارسال کنیم؟",
+    "Url": "https://B2n.ir/s84198",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/EXlM3GMe5B/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "2"
+  },
+  {
+    "Id": "0FFC848D-702D-4E4B-978A-6F4A2A243802",
+    "StepId": "B0F2454B-B375-4D1B-8CAE-32CE77BAAE08",
+    "Title": "تعدادی شماره تلفن دارم چطور با دیدار بهشون پیامک گروهی ارسال کنم؟",
+    "Url": "https://B2n.ir/e70719",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/qrL593MRl0/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "3"
+  },
+  {
+    "Id": "00E2954B-6DF1-4A5C-A5F2-43A688BA9F99",
+    "StepId": "B0F2454B-B375-4D1B-8CAE-32CE77BAAE08",
+    "Title": "چطور فرصت ها را از طریق اینستاگرام مستقیم بیارم تو دیدار؟",
+    "Url": "https://B2n.ir/r75904",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/WRVn5An6mO/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "4"
+  },
+  {
+    "Id": "0426311F-DEBB-4578-8875-C67081447869",
+    "StepId": "B0F2454B-B375-4D1B-8CAE-32CE77BAAE08",
+    "Title": "چطور از نسخه موبایل دیدار استفاده کنم؟",
+    "Url": "https://B2n.ir/x20317",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/lAGxDQzL50/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "5"
+  },
+  {
+    "Id": "4685C2D2-ACE4-4A07-A603-28219CE4AB12",
+    "StepId": "B0F2454B-B375-4D1B-8CAE-32CE77BAAE08",
+    "Title": "سایت من ورودپرسی هست چطور فرمهاش رو به دیدار وصل کنیم؟",
+    "Url": "https://B2n.ir/s00158",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/L31qpb65pm/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "6"
+  },
+  {
+    "Id": "58CF12DD-AF06-453D-BA51-7180842002B1",
+    "StepId": "B0F2454B-B375-4D1B-8CAE-32CE77BAAE08",
+    "Title": "چطور پرداخت اقساطی مشتریان را به صورت اتوماتیک به آنها یادآوری کنیم؟",
+    "Url": "https://B2n.ir/r44896",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/qQM7vB7B29/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "7"
+  },
+
+  // Dan 4
+  {
+    "Id": "9192F00A-07D8-4F75-8DAB-96FD65935BC3",
+    "StepId": "0C83044A-D87A-438A-8DDB-1DFBF589C5BB",
+    "Title": "چطور مشتریانمان را پیگیری دوره ای کنیم؟",
+    "Url": "https://B2n.ir/p99392",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/1XxKqgZW85/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "1"
+  },
+  {
+    "Id": "739A682A-CC9B-4527-9B6C-51CFCB207C31",
+    "StepId": "0C83044A-D87A-438A-8DDB-1DFBF589C5BB",
+    "Title": "چطور فعالیت های خودم را روی تقویم ببینم ؟",
+    "Url": "https://B2n.ir/z40934",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/m2br6qQg5B/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "2"
+  },
+  {
+    "Id": "E35EA9BD-7BB2-43A5-B6D0-5D248698E80D",
+    "StepId": "0C83044A-D87A-438A-8DDB-1DFBF589C5BB",
+    "Title": "جلوگیری از تداخلات در فعالیت ها",
+    "Url": "https://B2n.ir/n37478",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/VB6rvEZR1j/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "3"
+  },
+  {
+    "Id": "579A4A81-CBEF-41B4-973D-BC075AF63DC3",
+    "StepId": "0C83044A-D87A-438A-8DDB-1DFBF589C5BB",
+    "Title": "چطور پروژه های کوچیک رو با دیدار مدیریت کنم؟",
+    "Url": "https://B2n.ir/w31625",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/4MA8ReLy3l/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "4"
+  },
+  {
+    "Id": "B39F28B5-8879-4266-9732-4779D5AFF3CC",
+    "StepId": "0C83044A-D87A-438A-8DDB-1DFBF589C5BB",
+    "Title": "چطور لیست مشتریانم را بصورت گروهی وارد دیدار کنم؟",
+    "Url": "https://B2n.ir/b68952",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/wZzaQzdJ17/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "5"
+  },
+  {
+    "Id": "F13B67AE-0FBA-4750-9065-3D476ABC9E95",
+    "StepId": "0C83044A-D87A-438A-8DDB-1DFBF589C5BB",
+    "Title": "چطور از دیدار اکسپورت بگیرم؟",
+    "Url": "https://B2n.ir/f48265",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/Q2kgZzgbdy/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "6"
+  },
+  {
+    "Id": "582C6439-1D68-4C57-9220-AA88F83ECCFE",
+    "StepId": "0C83044A-D87A-438A-8DDB-1DFBF589C5BB",
+    "Title": "چطور منشن هایی که شدم رو یه جا ببینم؟",
+    "Url": "https://B2n.ir/a73404",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/V1Og8xgjW7/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "7"
+  },
+
+  // Dan 5
+  {
+    "Id": "792DB714-F02F-46D1-A101-5B8C6C490888",
+    "StepId": "710CE24C-82B7-4211-8A3B-5F6E10831443",
+    "Title": "چطور ایده های مشتریان را جمع کنیم؟",
+    "Url": "https://B2n.ir/g65327",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/awLMA64Pp9/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "1"
+  },
+  {
+    "Id": "7F46018E-D222-4E8A-9B99-93A3209DB508",
+    "StepId": "710CE24C-82B7-4211-8A3B-5F6E10831443",
+    "Title": "دو تیم فروش در دیدار داریم چطور هر تیم فقط فرصت های خودش رو ببینه ؟",
+    "Url": "https://B2n.ir/n40577",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/pNa89WJRvQ/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "2"
+  },
+  {
+    "Id": "6772858A-B055-4DD9-9657-F43315C0023C",
+    "StepId": "710CE24C-82B7-4211-8A3B-5F6E10831443",
+    "Title": "چطور سیستم رسیدگی به شکایت مشتری رو با دیدار راه بندازیم؟",
+    "Url": "https://B2n.ir/w96880",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/dkwD5QD0lN/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "3"
+  },
+  {
+    "Id": "9649854E-2055-40A2-A818-BA552DEB3D05",
+    "StepId": "710CE24C-82B7-4211-8A3B-5F6E10831443",
+    "Title": "چطور از امکان فاسد بودن کاریز استفاده کنیم؟",
+    "Url": "https://B2n.ir/x62490",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/z1PgJ87oJa/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "4"
+  },
+  {
+    "Id": "1DCE0A05-14E6-4050-904A-B5799A12769C",
+    "StepId": "710CE24C-82B7-4211-8A3B-5F6E10831443",
+    "Title": "چطور از امکان راکد بودن کاریز استفاده کنیم؟",
+    "Url": "https://B2n.ir/u14138",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/x9wmbRm05O/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "5"
+  },
+  {
+    "Id": "807E5BE2-AF9B-4D4A-AC43-0F427F19AE8A",
+    "StepId": "710CE24C-82B7-4211-8A3B-5F6E10831443",
+    "Title": "چطور سیستم مرخصی را با دیدار راه بندازیم؟",
+    "Url": "https://B2n.ir/m13920",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/5RBa1AaAeY/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "6"
+  },
+  {
+    "Id": "F788A771-1FBD-4EBA-9D34-1C9D461EF469",
+    "StepId": "710CE24C-82B7-4211-8A3B-5F6E10831443",
+    "Title": "چطور در فروشمان تیم بسازیم ؟",
+    "Url": "https://B2n.ir/n75559",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/24EKWP3mBY/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "7"
+  },
+  {
+    "Id": "1A6C20A6-2D07-4643-977E-C722E0527701",
+    "StepId": "710CE24C-82B7-4211-8A3B-5F6E10831443",
+    "Title": "می خوام این ماه ۱۰۰ میلیون بفروشم چطور تارگت گذاری کنم؟",
+    "Url": "https://B2n.ir/g49964",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/j3DaY0y8e1/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "8"
+  },
+  {
+    "Id": "C4A3CF76-71AC-4875-904F-AB2D4DF052B2",
+    "StepId": "710CE24C-82B7-4211-8A3B-5F6E10831443",
+    "Title": "می خوام این ماه ۱۰۰ تا جلسه برم چطور تارگت گذاری کنم؟",
+    "Url": "https://B2n.ir/e84890",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/yajpBwV19d/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "9"
+  },
+
+  // Dan 6
+  {
+    "Id": "00DF9D24-88BA-4578-8786-6168B65DE1DE",
+    "StepId": "F5C7FE20-7D57-4A62-A087-451D352530E5",
+    "Title": "اسم یک مشتریم عوض شده چطور بفهمیم چه کسی عوض کرده؟",
+    "Url": "https://B2n.ir/t57118",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/mJWpJQ803d/thumbnail.jpeg",
+    "IsVisable": true,
+    "OrderNumber": "1"
+  },
+  {
+    "Id": "ABC89BE5-FD4A-4C7C-BC1D-21373EFA606B",
+    "StepId": "F5C7FE20-7D57-4A62-A087-451D352530E5",
+    "Title": "نشانگر دیدار به چه درد من می خورد؟",
+    "Url": "https://B2n.ir/h87921",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/laLrlj4MNV/thumbnail.jpeg",
+    "IsVisable": true,
+    "OrderNumber": "2"
+  },
+  {
+    "Id": "CE99DC2B-4B51-4FCA-A478-1A50D3DCC38C",
+    "StepId": "F5C7FE20-7D57-4A62-A087-451D352530E5",
+    "Title": "از کجا بفهیم آدم ها چرا از ما نمی خرند؟",
+    "Url": "https://B2n.ir/x70332",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/BbR57g5GZr/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "3"
+  },
+  {
+    "Id": "A44290EF-19AE-4AFA-9933-5654F50B1B44",
+    "StepId": "F5C7FE20-7D57-4A62-A087-451D352530E5",
+    "Title": "چطور پیش بینی فروش کنیم؟",
+    "Url": "https://B2n.ir/t07872",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/lRg7XRVeyx/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "4"
+  },
+  {
+    "Id": "88238FA3-6E5C-4353-9377-4306E07469AD",
+    "StepId": "F5C7FE20-7D57-4A62-A087-451D352530E5",
+    "Title": "چطوری علاوه بر ریال، دلاری هم در دیدار بفروشیم؟",
+    "Url": "https://B2n.ir/j34642",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/G81JbVJPXv/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "5"
+  },
+  {
+    "Id": "B3A4FE57-F0FE-4C5E-BD7D-748BFCD206C8",
+    "StepId": "F5C7FE20-7D57-4A62-A087-451D352530E5",
+    "Title": "چطور با ارسال پرسشنامه به مشتریان احتمال خرید آنها را بیشتر کنم و از مشتری هام نظر سنجی کنم؟",
+    "Url": "https://B2n.ir/z46917",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/qoKME3ZWy9/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "6"
+  },
+
+  // Dan 7
+  {
+    "Id": "9DA79E3C-C143-46F1-8320-E786BBE13504",
+    "StepId": "0B3696EF-21FF-4E41-AC5B-B3E8027F9971",
+    "Title": "اهمیت فروش در کسب و کارها",
+    "Url": "https://B2n.ir/s91446",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/mzgDGoDkJv/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "1"
+  },
+  {
+    "Id": "40A34B0C-0ECC-49C8-8D52-0F591EB9C3F5",
+    "StepId": "0B3696EF-21FF-4E41-AC5B-B3E8027F9971",
+    "Title": "مهارت‌ های ارتباطی در فروش",
+    "Url": "https://B2n.ir/s04373",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/M0YAp4AnD1/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "2"
+  },
+  {
+    "Id": "B01BB4B1-67C1-478D-9A4C-48426130E4B5",
+    "StepId": "0B3696EF-21FF-4E41-AC5B-B3E8027F9971",
+    "Title": "سفر مشتری از آشنایی تا وفاداری",
+    "Url": "https://B2n.ir/t45295",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/qKO0oW0QlM/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "3"
+  },
+  {
+    "Id": "679A27A4-96E5-4317-B007-42E947B0097D",
+    "StepId": "0B3696EF-21FF-4E41-AC5B-B3E8027F9971",
+    "Title": "چگونه نیازهای مشتری را شناسایی کنیم؟",
+    "Url": "https://B2n.ir/n30136",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/kOpvdxv8Ge/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "4"
+  },
+  {
+    "Id": "E0096D9A-441F-48B5-BD1D-FA7896EF4F1D",
+    "StepId": "0B3696EF-21FF-4E41-AC5B-B3E8027F9971",
+    "Title": "رازهای ارائه موفق محصول",
+    "Url": "https://B2n.ir/z05723",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/m1M8bB8Vpb/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "5"
+  },
+  {
+    "Id": "9E83D9D1-BEAC-4B99-9994-6A872133F2FC",
+    "StepId": "0B3696EF-21FF-4E41-AC5B-B3E8027F9971",
+    "Title": "مهارت‌ رسیدگی به اعتراضات مشتری",
+    "Url": "https://B2n.ir/k04916",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/PdeVzEQmpB/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "6"
+  },
+  {
+    "Id": "0041848E-8D4B-4D9D-97C2-61DA24A70B35",
+    "StepId": "0B3696EF-21FF-4E41-AC5B-B3E8027F9971",
+    "Title": "هنر نهایی‌سازی: فروش را به پایان برسانید!",
+    "Url": "https://B2n.ir/f04781",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/lXR3pRPmeq/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "7"
+  },
+  {
+    "Id": "AFE8CEDE-B3D9-4DE3-9082-55D4D226953D",
+    "StepId": "0B3696EF-21FF-4E41-AC5B-B3E8027F9971",
+    "Title": "قدرت روانشناسی در فروش: درک و جذب مشتری",
+    "Url": "https://B2n.ir/b15307",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/0PZa6RaBlm/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "8"
+  },
+  {
+    "Id": "0FEB74E0-97B2-4AE3-BCB4-762E491D246D",
+    "StepId": "0B3696EF-21FF-4E41-AC5B-B3E8027F9971",
+    "Title": "چگونه اعتماد مشتری را جلب کنیم؟",
+    "Url": "https://B2n.ir/x44931",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/bpxwK3wjAQ/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "9"
+  },
+  {
+    "Id": "9ADE76C1-9226-4827-B0C4-37D9C5C171B8",
+    "StepId": "0B3696EF-21FF-4E41-AC5B-B3E8027F9971",
+    "Title": "نکات کلیدی برای فروش تلفنی موفق",
+    "Url": "https://B2n.ir/d34130",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/VrNPWkPxv6/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "10"
+  },
+  {
+    "Id": "658C7AA7-7CBE-4FA7-AF19-B56C3DF03ACB",
+    "StepId": "0B3696EF-21FF-4E41-AC5B-B3E8027F9971",
+    "Title": "نقش شبکه‌ های اجتماعی در جذب و نگهداری مشتری",
+    "Url": "https://B2n.ir/m29189",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/aexvboAKl6/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "11"
+  },
+  {
+    "Id": "67C41E95-8239-4178-AABA-EA1A7C5EC34B",
+    "StepId": "0B3696EF-21FF-4E41-AC5B-B3E8027F9971",
+    "Title": "چگونه با استفاده از محتوا، فروش را افزایش دهیم؟",
+    "Url": "https://B2n.ir/y53404",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/bdygz5N96A/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "12"
+  },
+  {
+    "Id": "D902454B-4CC6-4EE4-A9CB-AFB63297A25F",
+    "StepId": "0B3696EF-21FF-4E41-AC5B-B3E8027F9971",
+    "Title": "روش‌های پیگیری موثر بعد از اولین تماس",
+    "Url": "https://B2n.ir/t30158",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/zjNYW84x5e/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "13"
+  },
+  {
+    "Id": "85F91F7B-3F50-40F6-9EDC-ED2D105A1A45",
+    "StepId": "0B3696EF-21FF-4E41-AC5B-B3E8027F9971",
+    "Title": "افزایش بهره‌وری با ابزارهای کارآمد",
+    "Url": "https://B2n.ir/s84059",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/kVq4xoRLgD/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "14"
+  },
+  {
+    "Id": "4F5A28C5-1AA4-47B9-9442-8B09BE51ACCC",
+    "StepId": "0B3696EF-21FF-4E41-AC5B-B3E8027F9971",
+    "Title": "معرفی دوره جامع فروش",
+    "Url": "https://B2n.ir/f25731",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/awXY8NK3BQ/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "15"
+  },
+  {
+    "Id": "D737D1E1-490B-4D1F-8C6D-1AB175003043",
+    "StepId": "0B3696EF-21FF-4E41-AC5B-B3E8027F9971",
+    "Title": "اهمیت شبکه سازی  از طریق لینکدین",
+    "Url": "https://B2n.ir/x06526",
+    "Description": "V1",
+    "Thumbnail": "https://didarvideos.arvanvod.ir/ZYAPq5PMxm/Ryqv7ov5pb/thumbnail.jpg",
+    "IsVisable": true,
+    "OrderNumber": "16"
+  }
+]

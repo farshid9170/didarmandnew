@@ -1,0 +1,44 @@
+[
+  {
+    "Id": "87010A37-8059-4AB8-9718-88601C3BD0E5",
+    "Title": "دان یک",
+    "Code": 1,
+    "ConstValue": 1.1
+  },
+  {
+    "Id": "0B3E16CD-333C-4A3E-9AD4-B48254DD7E97",
+    "Title": "دان دو",
+    "Code": 2,
+    "ConstValue": 1.2
+  },
+  {
+    "Id": "B0F2454B-B375-4D1B-8CAE-32CE77BAAE08",
+    "Title": "دان سه",
+    "Code": 3,
+    "ConstValue": 1.3
+  },
+  {
+    "Id": "0C83044A-D87A-438A-8DDB-1DFBF589C5BB",
+    "Title": "دان چهار",
+    "Code": 4,
+    "ConstValue": 1.4
+  },
+  {
+    "Id": "710CE24C-82B7-4211-8A3B-5F6E10831443",
+    "Title": "دان پنج",
+    "Code": 5,
+    "ConstValue": 1.5
+  },
+  {
+    "Id": "F5C7FE20-7D57-4A62-A087-451D352530E5",
+    "Title": "دان شش",
+    "Code": 6,
+    "ConstValue": 1.6
+  },
+  {
+    "Id": "0B3696EF-21FF-4E41-AC5B-B3E8027F9971",
+    "Title": "دان هفت",
+    "Code": 7,
+    "ConstValue": 2
+  }
+]

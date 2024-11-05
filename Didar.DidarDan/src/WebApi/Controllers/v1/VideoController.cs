@@ -2,6 +2,10 @@
 using Application.Features.Videos.DTO;
 using Application.Features.Videos.Queries;
 using Didar.Common.WebFramework;
+using Domain.DidarDan.Dtos;
+using Domain.DidarDan.Services;
+using Humanizer;
+using Infrastructure;
 using Microsoft.AspNetCore.Authorization;
 
 namespace WebApi.Controllers.v1;
@@ -69,7 +73,7 @@ public class DidarMandController : BaseController
     {
         return Ok(await _mediator.Send(new UserRateByTenantQuery(dto.TenantId)));
     }
-    
+
     [HttpPost]
     public async Task<IActionResult> GetUserHelpSlider(GetVideoRequestDto dto)
     {
@@ -79,9 +83,8 @@ public class DidarMandController : BaseController
     [HttpPost]
     public async Task<IActionResult> AddWinners(AddWinnerRequestDto dto)
     {
-        return Ok(await _mediator.Send(new AddWinnersCommand(dto.Winners,dto.WonDate,dto.VideoUrl)));
+        return Ok(await _mediator.Send(new AddWinnersCommand(dto.Winners, dto.WonDate, dto.VideoUrl)));
     }
-
 
     [HttpPost]
     public async Task<IActionResult> GetWinners(DateTime date)

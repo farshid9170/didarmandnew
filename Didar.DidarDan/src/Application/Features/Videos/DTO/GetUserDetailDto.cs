@@ -1,3 +1,3 @@
 namespace Application.Features.Videos.DTO;
 
-public record GetUserDetailDto(string FullName,int UserRate,string PictureFileName,long UserRankInTenant,long UserRankInGlobal);
+public record GetUserDetailDto(string FullName, double UserRate, string PictureFileName, long UserRankInTenant, long UserRankInGlobal);
