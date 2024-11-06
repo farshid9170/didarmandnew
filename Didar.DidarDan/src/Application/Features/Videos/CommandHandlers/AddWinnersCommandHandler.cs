@@ -26,7 +26,7 @@ public class AddWinnersCommandHandler : IRequestHandler<AddWinnersCommand, List<
 
         await AddLotteryWinners(request.Winners, lottery.Id);
         var result = await GetLotteryWinners(lottery.Id);
-        await _connection.CloseAsync();
+        //await _connection.CloseAsync();
         return result;
     }
 
