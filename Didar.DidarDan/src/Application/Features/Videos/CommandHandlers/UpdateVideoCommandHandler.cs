@@ -26,7 +26,7 @@ public class UpdateVideoCommandHandler : IRequestHandler<UpdateVideoCommand, Vid
         var result =
             await _connection.QueryFirstAsync<VideoDto>(
                 "Select * from [DidarMand].[Videos] where [Id]=@Id  Order By Id DESC", request);
-        await _connection.CloseAsync();
+        //await _connection.CloseAsync();
         return result;
     }
 }

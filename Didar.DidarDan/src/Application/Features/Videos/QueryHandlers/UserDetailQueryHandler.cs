@@ -107,7 +107,7 @@ WHERE  UserId = @UserId;";
         {
             await using var getUserInfo = await _connection.QueryMultipleAsync(getUserDetailWithoutRank, request);
             var userInfo = (await getUserInfo.ReadFirstOrDefaultAsync<UserWithoutRankDto>());
-            await _connection.CloseAsync();
+            //await _connection.CloseAsync();
             return new GetUserDetailDto(userInfo?.FullName ?? "", zeroRate,
             userInfo?.PictureFileName ?? "", zeroRate, zeroRate);
         }
@@ -138,7 +138,7 @@ WHERE  UserId = @UserId;";
 
             var getUserGlobalRate = (await multi.ReadFirstOrDefaultAsync<GetUserRateDbDto>());
 
-            await _connection.CloseAsync();
+            //await _connection.CloseAsync();
             return new GetUserDetailDto(getUserDetailAndRate?.FullName ?? "", getUserDetailAndRate!.TotalRate,
                 getUserDetailAndRate?.PictureFileName ?? "", getUserTenantRate, getUserGlobalRate!.Rank);
         }
