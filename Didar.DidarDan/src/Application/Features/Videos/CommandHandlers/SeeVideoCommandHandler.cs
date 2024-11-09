@@ -38,7 +38,7 @@ public class SeeVideoCommandHandler : IRequestHandler<SeeVideoCommand>
             return;
         var rowsAffected = await _connection.ExecuteAsync(sql,
             new SeeVideoParamDbDto(request.VideoId, accUserBizDomainId.Id, DateTime.Now));
-        //await _connection.CloseAsync();
+        await _connection.CloseAsync();
         if (rowsAffected < 1)
             throw new AppException("Can`t Insert");
     }
