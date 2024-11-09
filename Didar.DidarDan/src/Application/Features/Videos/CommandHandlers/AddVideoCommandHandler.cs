@@ -25,7 +25,7 @@ public class AddVideoCommandHandler : IRequestHandler<AddVideoCommand, VideoDto>
             throw new AppException("Can`t Insert");
         var result =
             await _connection.QueryFirstAsync<VideoDto>("Select Top (1) * from [DidarMand].[Videos] Order By Id DESC");
-        //await _connection.CloseAsync();
+        await _connection.CloseAsync();
         return result;
     }
 }

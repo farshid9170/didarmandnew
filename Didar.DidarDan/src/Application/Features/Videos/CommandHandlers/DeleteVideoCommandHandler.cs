@@ -20,7 +20,7 @@ public class DeleteVideoCommandHandler : IRequestHandler<DeleteVideoCommand>
         const string sql =
             "DELETE FROM [DidarMand].[Videos] WHERE [Id] = @Id";
         var rowsAffected = await _connection.ExecuteAsync(sql, request);
-        //await _connection.CloseAsync();
+        await _connection.CloseAsync();
         if (rowsAffected < 1)
             throw new AppException("Can`t Remove");
     }

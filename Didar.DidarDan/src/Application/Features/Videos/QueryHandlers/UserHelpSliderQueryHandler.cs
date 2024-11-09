@@ -42,7 +42,7 @@ public class UserHelpSliderQueryHandler : IRequestHandler<UserHelpSliderQuery, U
             await using var multiNotFound = await _connection.QueryMultipleAsync(getUserNotFoundGlobalRateSql, request);
             getUserGlobalRate.Rank = ((await multiNotFound.ReadAsync<GetUserRateDbDto>()).ToList().Count()) + 1;
         }
-        //await _connection.CloseAsync();
+        await _connection.CloseAsync();
         return new UserHelpSliderDto(getUserGlobalRate.Rank, totalCount - userCount);
     }
 }
