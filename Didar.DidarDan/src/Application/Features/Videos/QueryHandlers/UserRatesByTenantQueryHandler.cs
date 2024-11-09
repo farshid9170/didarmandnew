@@ -92,6 +92,6 @@ FROM   UserRates";
                       (getUserTenantRate.FirstOrDefault(q => q.UserId == item.UserId))?.Rank ?? int.MaxValue
                       select new GetUserRateByTenantWithRankDto(item.FullName, userRate, item.PictureFileName, rank)).ToList();
         await _connection.CloseAsync();
-        return result.OrderByDescending(q => q.UserRate).Select(q => new GetUserRateByTenantDto(q.FullName, q.UserRate, q.PictureFileName)).ToList();
+        return result.OrderByDescending(q => q.UserRate).Select(q => new GetUserRateByTenantDto(q.FullName, (int)q.UserRate, q.PictureFileName)).ToList();
     }
 }
