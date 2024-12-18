@@ -19,7 +19,7 @@ RUN dotnet nuget add source \
     --username admin \
     --password didaradmin \
     --store-password-in-clear-text \
-    --allow-insecure-connections
+
 
 
 COPY ["Didar.DidarDan/Directory.Packages.props", "Didar.DidarDan/"]
