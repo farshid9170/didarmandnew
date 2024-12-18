@@ -13,12 +13,13 @@ FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 
+
 RUN dotnet nuget add source \
     http://94.182.87.155:8081/repository/nuget-group \
     --name Nexus \
     --username admin \
     --password didaradmin \
-    --store-password-in-clear-text \
+    --store-password-in-clear-text
 
 
 
