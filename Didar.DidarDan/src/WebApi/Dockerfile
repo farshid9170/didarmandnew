@@ -5,7 +5,7 @@ FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
 USER $APP_UID
 WORKDIR /app
 
-EXPOSE 8081
+EXPOSE 8181
 
 
 # This stage is used to build the service project
