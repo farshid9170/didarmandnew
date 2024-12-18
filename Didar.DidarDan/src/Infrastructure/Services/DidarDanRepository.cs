@@ -22,13 +22,18 @@ namespace Infrastructure.Services
 
         public async Task AddVideoAsWatchedVideoAsync(AddVideoAsWatchedVideoCommand command)
         {
-            //todo: refactor for sure required
-            var IsWatched = await _didarDanContext.AccUserBizDomainVideos.AnyAsync(v =>
-                                                                         v.VideoId == command.VideoId &&
-                                                                         v.AccUserBizDomainId == command.AccUserBizDomainId);
             var baseScore = 1;
             var userWithNoScore = 0;
 
+            if (command.AccUserBizDomainId == Guid.Empty || command.VideoId == Guid.Empty)
+            {
+                throw new Exception("مقدار های ارسال شده نمیتوانند خالی باشند");
+            }
+
+            var IsWatched = await _didarDanContext.AccUserBizDomainVideos.AnyAsync(v =>
+                                                                         v.VideoId == command.VideoId &&
+                                                                         v.AccUserBizDomainId == command.AccUserBizDomainId);
+ 
             if (!IsWatched)
             {
                 var userRecentScore = await _didarDanContext.AccUserBizDomainVideos.Where(a =>
