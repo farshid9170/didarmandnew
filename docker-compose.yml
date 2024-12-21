@@ -1,14 +1,19 @@
 version: '3.8'
 
 services:
-  didarmand-service:
+  didarmand:
     build:
       context: .
       dockerfile: Didar.DidarDan/src/WebApi/Dockerfile
-    image: didarmand:latest  # Custom image name
+    image: didarmand:latest  # Custom image name for the service
     container_name: didarmand  # Explicit container name
     ports:
-      - "8181:8181"  # Map container port 8081 to host port 8081
+      - "8181:8181"  # Map container port 8181 to host port 8181
     environment:
       - ASPNETCORE_ENVIRONMENT=Production  # Set the environment to Production
-    restart: unless-stopped  # Restart policy
+      - ConnectionStrings__Didar=Server=192.168.105.37;Database=didar.me;User Id=Service@Didar!User;Password=AgKEgMyV@syN$kDcNAY;TrustServerCertificate=True
+      - ElasticConfiguration__Uri=http://192.168.105.35:9200
+      - ElasticConfiguration__UserName=DidarUser
+      - ElasticConfiguration__Password=eO=DsYEZ7ut1o2IR
+      - ElasticConfiguration__IndexPrefix=DidarMand-Production
+    restart: unless-stopped  # Restart policy: unless stopped manually
