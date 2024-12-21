@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  didarmand:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Staging  # Set the environment to Staging
+      - ConnectionStrings__Didar=Server=192.168.105.47;Database=didar.me;User Id=sa;Password=sGwRThi6x89Guyb;TrustServerCertificate=True
+      - ElasticConfiguration__Uri=http://192.168.105.35:9200
+      - ElasticConfiguration__UserName=DidarUser
+      - ElasticConfiguration__Password=eO=DsYEZ7ut1o2IR
+      - ElasticConfiguration__IndexPrefix=DidarMand-Staging
