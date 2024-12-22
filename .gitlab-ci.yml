@@ -1,0 +1,82 @@
+stages:
+  - deploy_staging
+  - deploy_production
+
+variables:
+  PROJECT_DIR: /home/docker/didar-services/didarmand
+  GITLAB_TOKEN: b26fa418e225111af02e125635e8beea4b157b4d
+  REMOTE_URL: http://gitlab:$GITLAB_TOKEN@45.9.253.179:3000/Didar/didarmand.git
+
+deploy_staging:
+  stage: deploy_staging
+  tags:
+    - didar-service
+  variables:
+    GIT_STRATEGY: none
+  script:
+    # Navigate to the project directory
+    - echo "Navigating to the project directory"
+    - cd $PROJECT_DIR
+    - echo "Marking the directory as safe"
+    - git config --global --add safe.directory /home/docker/didar-services/didarmand
+
+
+
+    # Set the remote URL with the token
+    - echo "Setting remote URL with token"
+    - sudo git remote set-url origin $REMOTE_URL
+
+    # Fetch the latest changes and checkout the 'stage' branch
+    - echo "Fetching and pulling the latest changes"
+    - sudo git fetch origin stage
+    - sudo git checkout stage
+    - sudo git pull origin stage
+
+    # Start Docker containers
+    - echo "Starting Docker containers"
+    - docker compose -f docker-compose.yml -f docker-compose.override.staging.yml up -d --build
+
+
+
+    - echo "Deployment successful"
+
+  only:
+    - stage
+
+
+deploy_production:
+  stage: deploy_production
+  tags:
+    - didar-service
+  variables:
+    GIT_STRATEGY: none
+  script:
+    # Navigate to the project directory
+    - echo "Navigating to the project directory"
+    - cd $PROJECT_DIR
+    - echo "Marking the directory as safe"
+    - git config --global --add safe.directory /home/docker/didar-services/didarmand
+
+
+
+    # Set the remote URL with the token
+    - echo "Setting remote URL with token"
+    - sudo git remote set-url origin $REMOTE_URL
+
+    # Fetch the latest changes and checkout the 'master' branch
+    - echo "Fetching and pulling the latest changes"
+    - sudo git fetch origin master
+    - sudo git checkout master
+    - sudo git pull origin master
+
+    # Start Docker containers
+    - echo "Starting Docker containers"
+    - docker compose -f docker-compose.yml -f docker-compose.override.prod.yml up -d --build
+
+
+
+    - echo "Deployment successful"
+
+  only:
+    - master
+  when: manual
