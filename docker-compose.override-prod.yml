@@ -5,7 +5,7 @@ services:
     container_name: didarmand-prod
     environment:
       - ASPNETCORE_ENVIRONMENT=Production  # Set the environment to Production
-      - ConnectionStrings__Didar=Server=192.168.105.37;Database=didar.me;User Id=Service@Didar!User;Password=AgKEgMyV@syN$kDcNAY;TrustServerCertificate=True
+      - ConnectionStrings__DefaultConnection=${DEFAULT_CONNECTION}  # Reference the connection string from the .env file
       - ElasticConfiguration__Uri=http://192.168.105.35:9200
       - ElasticConfiguration__UserName=DidarUser
       - ElasticConfiguration__Password=eO=DsYEZ7ut1o2IR
