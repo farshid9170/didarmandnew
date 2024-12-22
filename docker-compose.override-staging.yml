@@ -2,6 +2,7 @@ version: '3.8'
 
 services:
   didarmand:
+    container_name: didarmand-staging
     environment:
       - ASPNETCORE_ENVIRONMENT=Staging  # Set the environment to Staging
       - ConnectionStrings__Didar=Server=192.168.105.47;Database=didar.me;User Id=sa;Password=sGwRThi6x89Guyb;TrustServerCertificate=True
