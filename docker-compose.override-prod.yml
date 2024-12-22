@@ -2,6 +2,7 @@ version: '3.8'
 
 services:
   didarmand:
+    container_name: didarmand-prod
     environment:
       - ASPNETCORE_ENVIRONMENT=Production  # Set the environment to Production
       - ConnectionStrings__Didar=Server=192.168.105.37;Database=didar.me;User Id=Service@Didar!User;Password=AgKEgMyV@syN$kDcNAY;TrustServerCertificate=True
