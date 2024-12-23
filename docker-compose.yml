@@ -10,3 +10,5 @@ services:
     ports:
       - "8181:8181"  # Map container port 8181 to host port 8181
     restart: unless-stopped  # Restart policy: unless stopped manually
+    environment:
+      - ASPNETCORE_URLS=http://0.0.0.0:8181
