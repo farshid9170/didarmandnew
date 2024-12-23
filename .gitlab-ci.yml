@@ -24,17 +24,17 @@ deploy_staging:
 
     # Set the remote URL with the token
     - echo "Setting remote URL with token"
-    - sudo git remote set-url origin $REMOTE_URL
+    - git remote set-url origin $REMOTE_URL
 
     # Fetch the latest changes and checkout the 'stage' branch
     - echo "Fetching and pulling the latest changes"
-    - sudo git fetch origin stage
-    - sudo git checkout stage
-    - sudo git pull origin stage
+    - git fetch origin stage
+    - git checkout stage
+    - git pull origin stage
 
     # Start Docker containers
     - echo "Starting Docker containers"
-    - docker compose -f docker-compose.yml -f docker-compose.override.staging.yml up -d --build
+    - docker compose -f docker-compose.yml -f docker-compose.override-staging.yml up -d --build
 
 
 
@@ -61,17 +61,17 @@ deploy_production:
 
     # Set the remote URL with the token
     - echo "Setting remote URL with token"
-    - sudo git remote set-url origin $REMOTE_URL
+    - git remote set-url origin $REMOTE_URL
 
     # Fetch the latest changes and checkout the 'master' branch
     - echo "Fetching and pulling the latest changes"
-    - sudo git fetch origin master
-    - sudo git checkout master
-    - sudo git pull origin master
+    - git fetch origin master
+    - git checkout master
+    - git pull origin master
 
     # Start Docker containers
     - echo "Starting Docker containers"
-    - docker compose -f docker-compose.yml -f docker-compose.override.prod.yml up -d --build
+    - docker compose -f docker-compose.yml -f docker-compose.override-prod.yml up -d --build
 
 
 
@@ -79,4 +79,3 @@ deploy_production:
 
   only:
     - master
-  when: manual
